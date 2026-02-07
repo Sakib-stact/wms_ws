@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://172.31.27.18:5432/laanpos_live
+    #url: jdbc:postgresql://54.241.200.172:5432/laanpos_live
+    username: laanpos_live
+    password: bx6T1YQIy2T5wDaF
+  security:
+    oauth2:
+      authorization-server:
+        issuer: https://app.laantech.us/auth/auth-ws

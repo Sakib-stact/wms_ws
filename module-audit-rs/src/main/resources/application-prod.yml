@@ -1,0 +1,17 @@
+base:
+  url: http://54.241.200.172
+server:
+    port: 8883
+
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://192.168.0.221:5432/dil_wms
+    username: dil_wms
+    password: dil_wms
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${base.url}/auth-ws
+

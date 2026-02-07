@@ -1,0 +1,17 @@
+base:
+  url: http://192.168.100.29
+
+server:
+  port: 8886
+
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://192.168.0.221:5432/dil_wms_qa
+    username: dil_wms_qa
+    password: dil_wms_qa
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${base.url}:8881/auth-ws

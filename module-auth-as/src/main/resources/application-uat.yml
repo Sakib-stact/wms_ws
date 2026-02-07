@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://172.31.27.18:5432/laan_pos
+    #url: jdbc:postgresql://54.241.200.172:5432/laan_pos
+    username: laan_pos
+    password: 7Y(yz.RwzC0tsi
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://54.241.200.172:8801/auth-ws

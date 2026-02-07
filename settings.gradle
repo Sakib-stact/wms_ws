@@ -1,0 +1,11 @@
+rootProject.name = 'wms-ws'
+include 'module-auth-as'
+include 'module-gateway-gs'
+include 'module-user-rs'
+include 'module-setup-rs'
+include 'module-audit-rs'
+include 'module-warehouse-rs'
+include 'module-report-rs'
+include 'module-notification-rs'
+include 'module-commons-lib'
+

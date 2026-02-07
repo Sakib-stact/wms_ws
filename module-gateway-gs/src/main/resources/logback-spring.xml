@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %highlight(%-5level) [%blue(%t)] %yellow(%logger).%M\(%line\) %X{user} : %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <springProfile name="dev">
+
+        <logger name="org.springframework" level="info" additivity="false">
+            <appender-ref ref="STDOUT"/>
+        </logger>
+
+        <logger name="com.wms.gateway" level="debug" additivity="false">
+            <appender-ref ref="STDOUT"/>
+        </logger>
+
+        <logger name="reactor.Mono" level="info" additivity="false">
+            <appender-ref ref="STDOUT"/>
+        </logger>
+
+        <root level="error">
+            <appender-ref ref="STDOUT"/>
+        </root>
+    </springProfile>
+
+    <springProfile name="prod,qa,uat">
+        <property name="HOME_LOG" value="${file.separator}mnt${file.separator}logs${file.separator}wms_ms_logs${file.separator}gateway_ws_logs${file.separator}gateway_ws_log.log"/>
+
+        <appender name="FILE-ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <filter class="ch.qos.logback.classic.filter.LevelFilter">
+                <level>ERROR</level>
+                <onMatch>ACCEPT</onMatch>
+                <onMismatch>DENY</onMismatch>
+            </filter>
+            <filter class="ch.qos.logback.classic.filter.LevelFilter">
+                <level>INFO</level>
+                <onMatch>ACCEPT</onMatch>
+                <onMismatch>DENY</onMismatch>
+            </filter>
+            <file>${HOME_LOG}</file>
+
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>${file.separator}mnt${file.separator}logs${file.separator}wms_ms_logs${file.separator}gateway_ws_logs${file.separator}archived${file.separator}gateway_ws_logs.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+                <maxFileSize>10MB</maxFileSize>
+                <totalSizeCap>10GB</totalSizeCap>
+                <maxHistory>60</maxHistory>
+            </rollingPolicy>
+
+            <encoder>
+                <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger.%M\(%line\) %X{user} - %msg%n</pattern>
+            </encoder>
+        </appender>
+
+        <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener" />
+
+        <appender name="gmailAppender" class="ch.qos.logback.classic.net.SMTPAppender">
+            <filter class="ch.qos.logback.classic.filter.LevelFilter">
+                <level>ERROR</level>
+                <onMatch>ACCEPT</onMatch>
+                <onMismatch>DENY</onMismatch>
+            </filter>
+
+            <smtpHost>smtp.gmail.com</smtpHost>
+            <smtpPort>587</smtpPort>
+            <STARTTLS>true</STARTTLS>
+            <asynchronousSending>false</asynchronousSending>
+            <username>bdhealthline2@gmail.com</username>
+            <password>usptepolyugboyqu</password>
+            <to>akramul@atilimited.net</to>
+            <from>bdhealthline2@gmail.com</from>
+            <subject>WMS-GATEWAY-WS: %logger{20} - %msg</subject>
+            <layout class="ch.qos.logback.classic.html.HTMLLayout"/>
+            <cyclicBufferTracker class="ch.qos.logback.core.spi.CyclicBufferTracker">
+                <!-- send just ten log entries per email -->
+                <bufferSize>10</bufferSize>
+            </cyclicBufferTracker>
+        </appender>
+
+        <logger name="org.springframework" level="ERROR" additivity="false">
+            <appender-ref ref="STDOUT"/>
+            <appender-ref ref="FILE-ROLLING"/>
+        </logger>
+
+        <logger name="com.wms.gateway" level="INFO,ERROR" additivity="false">
+            <appender-ref ref="STDOUT"/>
+            <appender-ref ref="FILE-ROLLING"/>
+            <appender-ref ref="gmailAppender"/>
+        </logger>
+
+        <logger name="reactor.Mono" level="ERROR" additivity="false">
+            <appender-ref ref="STDOUT"/>
+            <appender-ref ref="FILE-ROLLING"/>
+        </logger>
+
+        <root level="ERROR">
+            <appender-ref ref="STDOUT"/>
+            <appender-ref ref="FILE-ROLLING"/>
+            <appender-ref ref="gmailAppender"/>
+        </root>
+
+    </springProfile>
+
+</configuration>
