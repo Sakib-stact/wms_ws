@@ -1,56 +1,149 @@
-# Read Me First
-The following was discovered as part of building this project:
+# Warehouse web service
+#### Client: Drug International Limited
 
-* The original package name 'com.wms.auth.wms-ws' is invalid and this project uses 'com.wms.auth.wms_ws' instead.
+# WMS Platform – Microservices Architecture
 
-# Getting Started
-
-### Subproject build
-
-[source,groovy,tabsize=2]
-----
-./gradlew clean :module-auth-as:build 
-----
+A **multi-module, hexagonal-architecture based Spring Boot platform** built with **Java 21**, designed to power a **Warehouse Management System (WMS)**.  
+The platform follows **microservice principles** and includes a **Gateway**, **OAuth2 Authorization Server**, and multiple domain-driven services.
 
 
-### Reference Documentation
-For further reference, please consider the following sections:
+## Build Instructions
 
-* [Official Gradle documentation](https://docs.gradle.org)
-* [Spring Boot Gradle Plugin Reference Guide](https://docs.spring.io/spring-boot/3.5.7/gradle-plugin)
-* [Create an OCI image](https://docs.spring.io/spring-boot/3.5.7/gradle-plugin/packaging-oci-image.html)
+### Build a Specific Module
 
-### Additional Links
-These additional references should also help you:
 
-* [Gradle Build Scans – insights for your project's build](https://scans.gradle.com#gradle)
+Use the following command to clean and build the **Authorization Server module**:
 
-src/main/java/com/example/applicationname/
-├── domain/
-│   ├── model/
-│   │   └── Product.java (Domain entities, value objects)
-│   └── service/
-│       └── ProductService.java (Domain services/business rules - no Spring annotations)
-├── application/
-│   ├── port/
-│   │   ├── in/
-│   │   │   └── CreateProductUseCase.java (Inbound port interface)
-│   │   └── out/
-│   │       └── ProductRepositoryPort.java (Outbound port interface)
-│   └── service/
-│       └── CreateProductService.java (Implementation of inbound port/use case - where logic orchestrates)
-└── infrastructure/
-├── adapter/
-│   ├── input/
-│   │   └── web/
-│   │       └── ProductController.java (REST controller - primary adapter)
-│   └── output/
-│       ├── db/
-│       │   ├── ProductJpaEntity.java (JPA entity model)
-│       │   └── ProductJpaAdapter.java (Implements ProductRepositoryPort using Spring Data JPA)
-│       └── externalapi/
-│           └── ExternalApiAdapter.java (Implements an external API port)
-├── config/
-│   └── ApplicationConfig.java (Spring @Configuration to wire beans and inject dependencies)
-└── Application.java (@SpringBootApplication launcher)
+```bash
+./gradlew clean :module-auth-as:build
+```
+### Project Structure
+This project is organized as a **multi-module Gradle workspace** following **Hexagonal (Ports & Adapters) Architecture**.
+```
+wms-ws
+├── gateway-service
+│ ├── application
+│ ├── domain
+│ └── infrastructure
+│
+├── auth-server
+│ ├── application
+│ ├── domain
+│ └── infrastructure
+│
+├── wms-core-service
+| |── adapter
+│ ├── application
+│ ├── domain
+│ └── infrastructure
+│
+├── common-library
+│ ├── security
+│ ├── logging
+│ └── utilities
+
+```
+
+### Hexagonal Layers
+- **Domain** – Business logic, aggregates, entities, value objects
+- **Application** – Use cases, services, ports (interfaces)
+- **Infrastructure** – Adapters (DB, REST, Messaging, Security)
+
+Each microservice is **independently deployable** and communicates via **REST / async messaging**.
+
+---
+
+### Project contribution rules
+To maintain code quality and consistency:
+
+- Follow **Hexagonal Architecture** strictly
+- No direct dependency from `domain` → `infrastructure`
+- Business logic must live in the **domain layer**
+- All external access goes through **ports & adapters**
+- Write **unit tests** for domain logic
+- Follow **clean code** and **SOLID principles**
+- Avoid framework annotations in domain layer
+- Use **Java 21 features** responsibly (records, sealed classes, etc.)
+
+Before submitting a PR:
+- Code must compile
+- Tests must pass
+- No formatting or lint issues
+- PR description must clearly explain changes
+
+---
+
+## Technologies
+
+### Core
+- **Java 21**
+- **Spring Boot**
+- **Spring Cloud**
+- **Spring Security**
+
+### Architecture
+- **Microservices**
+- **Hexagonal (Ports & Adapters) Architecture**
+- **Domain-Driven Design (DDD)**
+
+### Security
+- **OAuth2**
+- **Authorization Server**
+- **JWT**
+- **API Gateway (Spring Cloud Gateway)**
+
+### Persistence & Messaging
+- JPA / Hibernate
+- PostgreSQL (configurable)
+- Redis (optional)
+- Kafka / RabbitMQ (optional)
+
+### DevOps & Tooling
+- Gradle
+- Docker
+- Git
+- Flyway
+- OpenAPI / Swagger
+
+---
+
+### Git Rules
+To keep the repository clean and maintainable:
+
+### Branching Strategy
+- `main` – production-ready code
+- `develop` – integration branch
+- `feature/*` – new features
+- `bugfix/*` – bug fixes
+- `hotfix/*` – urgent production fixes
+
+### Commit Rules
+- Use meaningful commit messages  
+  **Example:** 
+- One feature or fix per commit
+- No direct commits to `main`
+
+### Pull Requests
+- Small and focused PRs
+- Clear title and description
+- Linked to task/issue when applicable
+- At least one reviewer approval required
+
+---
+
+## Copyright
+
+© 2026. ATI Limited All rights reserved.
+
+This project and its source code are **proprietary** and intended for **internal or authorized use only**.  
+Unauthorized copying, modification, distribution, or use of this software is strictly prohibited unless explicitly permitted by the owner.
+
+---
+
+## Contact
+
+For questions, contributions, or architectural discussions, please contact the project maintainers.
+
+
+
 
