@@ -1,0 +1,21 @@
+
+
+## [1.0.1] - 2026-01-25
+
+### Added
+- OAuth2 Authorization Server with JWT support
+- API Gateway with route-based authorization
+
+### Changed
+- Migrated project to Java 21
+- Improved request validation across services
+
+### Fixed
+- Prevented duplicate country seed data on startup
+- Fixed token refresh issue in auth module
+
+### Security
+- Hardened JWT signature validation
+
+### Rules
+- Last versions change log always add on top
