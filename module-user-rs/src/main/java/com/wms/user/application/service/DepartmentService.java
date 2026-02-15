@@ -2,10 +2,10 @@ package com.wms.user.application.service;
 
 import com.wms.commons.exception.ActionFailedException;
 import com.wms.commons.exception.NotFoundException;
-import com.wms.user.adapter.inbound.rest.dto.department.DepartmentCreateRequest;
-import com.wms.user.adapter.inbound.rest.dto.department.DepartmentUpdateRequest;
+import com.wms.user.infrastructure.adapter.inbound.rest.dto.department.DepartmentCreateRequest;
+import com.wms.user.infrastructure.adapter.inbound.rest.dto.department.DepartmentUpdateRequest;
 import com.wms.user.application.port.out.DepartmentRepositoryPort;
-import com.wms.user.infrastructure.persistence.jpa.entity.DepartmentEntity;
+import com.wms.user.infrastructure.adapter.outbound.persistence.department.entity.DepartmentEntity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

@@ -1,8 +1,7 @@
 package com.wms.user.application.service;
 
-import com.wms.user.adapter.outbound.persistence.user.UserRepository;
+import com.wms.user.infrastructure.adapter.outbound.persistence.user.repo.UserRepository;
 import com.wms.user.domain.service.AuthorizationService;
-import com.wms.user.infrastructure.persistence.jpa.entity.UserEntity;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.HashSet;
