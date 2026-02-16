@@ -1,6 +1,9 @@
 package com.wms.user.infrastructure.adapter.outbound.persistence.user.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.wms.user.infrastructure.adapter.outbound.persistence.AuditableJpaEntity;
+import com.wms.user.infrastructure.adapter.outbound.persistence.designation.entity.UserDesignationEntity;
+import com.wms.user.infrastructure.adapter.outbound.persistence.menu.entity.MenuPermissionEntity;
 import com.wms.user.infrastructure.adapter.outbound.persistence.user.enums.Gender;
 import com.wms.user.infrastructure.adapter.outbound.persistence.user.enums.UserStatus;
 import jakarta.persistence.*;
@@ -12,6 +15,7 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.proxy.HibernateProxy;
 
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -81,6 +85,14 @@ public class UserEntity extends AuditableJpaEntity {
 
     @Enumerated(EnumType.STRING)
     private UserStatus status;
+
+    @OneToMany(mappedBy="user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<UserDesignationEntity> userDesignations;
+
+    @OneToMany(mappedBy="user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<UserAttachmentEntity> attachments;
 
     @Override
     public final boolean equals(Object o) {

@@ -1,4 +1,4 @@
-package com.wms.setup.infrastucture.jpa;
+package com.wms.setup.infrastucture.adapter.outbound.persistence;
 
 import com.wms.setup.infrastucture.annotations.CreatedCompanyId;
 import com.wms.setup.infrastucture.annotations.CreatedDepartmentId;
