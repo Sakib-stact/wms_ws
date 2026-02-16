@@ -10,6 +10,7 @@ import com.wms.user.application.service.DepartmentService;
 import com.wms.user.infrastructure.adapter.outbound.persistence.department.entity.DepartmentEntity;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -65,7 +66,7 @@ public class DepartmentController {
 
     @GetMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<DepartmentResponse>> list(@PageableDefault(size = 20) Pageable pageable) {
+    public ResponseEntity<ApiResponse<DepartmentResponse>> list(@ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         Page<DepartmentResponse> page = service.list(pageable).map(DepartmentMapper::toResponse);
         return new ResponseEntity<>(ResponseHandler.success("Successfully fetch department", page.getContent(), page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages()), HttpStatus.OK);
     }
@@ -73,8 +74,9 @@ public class DepartmentController {
     @GetMapping("/search")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<DepartmentResponse>> search(
+            @RequestHeader(name = "tz", required = false) String tz,
             @RequestParam(name = "q", required = false) String q,
-            @PageableDefault(size = 20) Pageable pageable
+            @ParameterObject @PageableDefault(size = 20) Pageable pageable
     ) {
         Page<DepartmentResponse> page = service.search(q, pageable).map(DepartmentMapper::toResponse);
         return new ResponseEntity<>(ResponseHandler.success("Successfully fetch department", page.getContent(), page.getNumber(), page.getSize(), page.getTotalElements(), page.getTotalPages()), HttpStatus.OK);
