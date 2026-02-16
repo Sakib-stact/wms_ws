@@ -117,7 +117,7 @@ public class UserController {
         );
     }
 
-    @Operation(summary = "Get user by email")
+    @Operation(summary = "Get user by email for user fetching")
     @GetMapping("/by-email/{email}")
 //    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> getByEmail(@PathVariable String email) {
