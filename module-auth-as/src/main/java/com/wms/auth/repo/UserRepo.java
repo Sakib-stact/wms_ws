@@ -14,7 +14,7 @@ import java.util.Optional;
 public interface UserRepo extends JpaRepository<ScUsers, Long> {
     Optional<ScUsers> findByUserName(String username);
 
-    @Query(value = "SELECT 'Admin' roleName", nativeQuery = true)
+    @Query(value = "SELECT 'User' roleName", nativeQuery = true)
     List<String> getUserRoles(Long userId);
 
     @Query(value = " SELECT '1234' COMPANY_NO ", nativeQuery = true)

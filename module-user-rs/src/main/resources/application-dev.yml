@@ -13,6 +13,6 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://192.168.100.29:8881/auth-ws
-          #issuer-uri: ${base.url}:8881/auth-ws
+#          issuer-uri: http://192.168.100.29:8881/auth-ws
+          issuer-uri: ${base.url}:8881/auth-ws
 
