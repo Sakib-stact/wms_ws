@@ -1,4 +1,4 @@
-package com.wms.warehouse.config;
+package com.wms.notification.infrastructure.config;
 
 import com.wms.commons.config.BaseResourceServerSecurityConfig;
 import org.springframework.context.annotation.Configuration;

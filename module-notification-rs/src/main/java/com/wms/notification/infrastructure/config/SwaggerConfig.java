@@ -1,4 +1,4 @@
-package com.wms.warehouse.config;
+package com.wms.notification.infrastructure.config;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
@@ -39,8 +39,8 @@ public class SwaggerConfig {
                 .components(new Components()
                         .addSecuritySchemes(OAUTH_SCHEME, createOAuthScheme()))
                 .addSecurityItem(new SecurityRequirement().addList(OAUTH_SCHEME))
-                .info(new Info().title("WMS - warehouse API")
-                        .description("All warehouse related api")
+                .info(new Info().title("WMS - notification API")
+                        .description("All notification related api")
                         .version("1.0.1").contact(new Contact().name("Md. Akramul Hasan")
                                 .email( "akramul@atilimited.net").url("akramul@atilimited.net"))
                         .license(new License().name("Commercial License")

@@ -1,4 +1,4 @@
-package com.wms.warehouse.service;
+package com.wms.warehouse.application.service;
 
 
 import com.wms.commons.service.AuthorizationService;
