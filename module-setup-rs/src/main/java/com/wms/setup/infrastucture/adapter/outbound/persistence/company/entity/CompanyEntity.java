@@ -32,7 +32,7 @@ import java.time.Instant;
 @Getter
 @Setter
 @NoArgsConstructor
-//@EntityListeners({AuditingEntityListener.class, CompanyIdEntityListener.class})
+@EntityListeners({AuditingEntityListener.class})
 public class CompanyEntity {
 
     @Id
@@ -60,10 +60,10 @@ public class CompanyEntity {
     private String headOfficeAddress;
 
     @Column(name = "is_mother_company",length = 1)
-    private int isMotherCompany;
+    private Integer isMotherCompany;
 
     @Column(name = "parent_company_id",length = 14)
-    private long parentCompanyId;
+    private Long parentCompanyId;
 
     @Column(name = "company_logo",length = 200)
     private String companyLogo;
