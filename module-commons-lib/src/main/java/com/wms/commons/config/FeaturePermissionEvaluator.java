@@ -1,7 +1,8 @@
-package com.wms.setup.infrastucture.config;
+package com.wms.commons.config;
 
-import com.wms.setup.domain.service.AuthorizationService;
-import com.wms.setup.infrastucture.utils.AuthUtils;
+import com.wms.commons.service.AuthorizationService;
+import com.wms.commons.utils.AuthUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.PermissionEvaluator;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
 
+@Slf4j
 @Component("featurePermissionEvaluator")
 public class FeaturePermissionEvaluator implements PermissionEvaluator {
 
@@ -20,6 +22,7 @@ public class FeaturePermissionEvaluator implements PermissionEvaluator {
 
     @Override
     public boolean hasPermission(Authentication authentication, Object targetDomainObject, Object permission) {
+        log.info("--------hasPermission--------");
         if (authentication == null || !(authentication.getPrincipal() instanceof Jwt jwt)) {
             return false;
         }

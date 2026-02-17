@@ -1,12 +1,11 @@
 package com.wms.user.application.service;
 
+import com.wms.commons.service.AuthorizationService;
 import com.wms.user.infrastructure.adapter.outbound.persistence.user.repo.UserRepository;
-import com.wms.user.domain.service.AuthorizationService;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.HashSet;
 import java.util.Set;
-
 @Slf4j
 public class AuthorizationServiceImpl implements AuthorizationService {
 

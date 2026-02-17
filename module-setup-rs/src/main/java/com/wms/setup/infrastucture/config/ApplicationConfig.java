@@ -1,8 +1,9 @@
 package com.wms.setup.infrastucture.config;
 
 
+
+import com.wms.commons.service.AuthorizationService;
 import com.wms.setup.application.service.AuthorizationServiceImpl;
-import com.wms.setup.domain.service.AuthorizationService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
