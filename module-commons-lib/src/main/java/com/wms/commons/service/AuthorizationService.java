@@ -1,4 +1,4 @@
-package com.wms.user.domain.service;
+package com.wms.commons.service;
 
 import java.util.Set;
 

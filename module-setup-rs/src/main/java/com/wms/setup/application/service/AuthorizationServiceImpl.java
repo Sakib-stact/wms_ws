@@ -2,10 +2,11 @@ package com.wms.setup.application.service;
 
 import com.wms.setup.domain.service.AuthorizationService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
 import java.util.Set;
-
+@Service
 @Slf4j
 public class AuthorizationServiceImpl implements AuthorizationService {
 

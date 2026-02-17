@@ -1,7 +1,7 @@
-package com.wms.user.infrastructure.config;
+package com.wms.commons.config;
 
-import com.wms.user.domain.service.AuthorizationService;
-import com.wms.user.infrastructure.utils.AuthUtils;
+import com.wms.commons.service.AuthorizationService;
+import com.wms.commons.utils.AuthUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.PermissionEvaluator;
 import org.springframework.security.core.Authentication;
@@ -9,6 +9,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
+
 @Slf4j
 @Component("featurePermissionEvaluator")
 public class FeaturePermissionEvaluator implements PermissionEvaluator {
