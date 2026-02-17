@@ -1,5 +1,6 @@
 package com.wms.user.infrastructure.adapter.outbound.persistence.designation.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.wms.user.infrastructure.adapter.outbound.persistence.AuditableJpaEntity;
 import com.wms.user.infrastructure.adapter.outbound.persistence.user.entity.UserEntity;
 import jakarta.persistence.*;
@@ -41,6 +42,7 @@ public class UserDesignationEntity extends AuditableJpaEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false, foreignKey = @ForeignKey(name = "fk_user_designation_user"))
     @ToString.Exclude
+    @JsonBackReference
     private UserEntity user;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

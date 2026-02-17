@@ -1,6 +1,6 @@
-package com.wms.setup.infrastucture.jpa.entity;
+package com.wms.setup.infrastucture.adapter.outbound.persistence.country.entity;
 
-import com.wms.setup.infrastucture.jpa.AuditableJpaEntity;
+import com.wms.setup.infrastucture.adapter.outbound.persistence.AuditableJpaEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

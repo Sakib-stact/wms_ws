@@ -1,4 +1,4 @@
-package com.wms.setup.infrastucture.jpa;
+package com.wms.setup.infrastucture.adapter.outbound.persistence;
 
 public interface SoftDeletable {
     Integer getIsActive();
