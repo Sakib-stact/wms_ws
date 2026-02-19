@@ -1,6 +1,6 @@
 package com.wms.setup.application.port.out;
 
-import com.wms.setup.infrastucture.adapter.outbound.persistence.company.entity.CompanyEntity;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.company.entity.CompanyEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
