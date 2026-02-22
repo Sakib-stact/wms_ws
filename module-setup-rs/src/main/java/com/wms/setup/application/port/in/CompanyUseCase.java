@@ -19,4 +19,9 @@ public interface CompanyUseCase {
     Page<CompanyResponse> search(String searchWord, Pageable pageable);
 
     void softDelete(Long id);
+
+
+
+
+
 }

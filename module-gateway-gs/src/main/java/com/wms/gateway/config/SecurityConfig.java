@@ -41,6 +41,7 @@ public class SecurityConfig {
                         .pathMatchers("/chat-ws/**").permitAll()
                         .pathMatchers(AUTH_WHITELIST).permitAll()
                         .anyExchange().permitAll()
+//                                .anyExchange().authenticated()
                 ) .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .cors(c -> c.configurationSource(exchange -> corsConfigurationSource().getCorsConfiguration(exchange)));
