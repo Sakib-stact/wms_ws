@@ -37,4 +37,4 @@ out/
 .vscode/
 
 # Ignore dev configs
-**/application-dev.yml
+#**/application-dev.yml
