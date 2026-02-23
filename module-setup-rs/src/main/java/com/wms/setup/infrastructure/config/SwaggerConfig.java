@@ -1,4 +1,4 @@
-package com.wms.setup.infrastucture.config;
+package com.wms.setup.infrastructure.config;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;

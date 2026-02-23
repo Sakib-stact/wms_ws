@@ -1,3 +1,5 @@
+base:
+  url: http://localhost
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
@@ -7,5 +9,5 @@ spring:
   security:
     oauth2:
       authorization-server:
-        issuer: http://192.168.100.30:8881/auth-ws
+        issuer: ${base.url}:8881/auth-ws
 
