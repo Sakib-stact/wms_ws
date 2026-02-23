@@ -21,6 +21,7 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 public class AuthUserDetailsService implements UserDetailsService {
+
     private @Autowired UserRepo repo;
 
     @Override
@@ -30,7 +31,7 @@ public class AuthUserDetailsService implements UserDetailsService {
         if(optUser.isPresent()){
             ScUsers user = optUser.get();
             List<String> userRoles = repo.getUserRoles(user.getUserId()).stream().filter(Objects::nonNull).toList();
-            Optional<String> companyNo = repo.getCompanyNo(optUser.get().getCompanyId());
+            /*Optional<String> companyNo = repo.getCompanyNo(optUser.get().getCompanyId());*/
 
             Set<GrantedAuthority> authorities ;
 
@@ -43,13 +44,13 @@ public class AuthUserDetailsService implements UserDetailsService {
                                 .collect(Collectors.toSet());
             }
 
-            String roleAccess = "ROLE_ADMIN";
+            /*String roleAccess = "ROLE_ADMIN";
             if (companyNo.isPresent()) {
                 String s = companyNo.get();
                 if ("WMS01".equals(s)) {
                     roleAccess = "ROLE_SUPER_ADMIN";
                 }
-            }
+            }*/
 
             return UserDetailsImpl.builder()
                     .username(user.getUserName())
@@ -62,7 +63,7 @@ public class AuthUserDetailsService implements UserDetailsService {
                     .id(user.getUserId())
                     .companyId(user.getCompanyId())
                     .departmentId(1)
-                    .roleAppAccess(roleAccess)
+                   // .roleAppAccess(roleAccess)
                     .build();
 
         }else{
