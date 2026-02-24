@@ -30,7 +30,9 @@ public class AuthUserDetailsService implements UserDetailsService {
 
         if(optUser.isPresent()){
             ScUsers user = optUser.get();
+            log.info("User Id: {}", user.getUserId());
             List<String> userRoles = repo.getUserRoles(user.getUserId()).stream().filter(Objects::nonNull).toList();
+            log.info("User roles: {}", userRoles);
             Optional<String> companyNo = repo.getCompanyNo(optUser.get().getCompanyId());
 
             Set<GrantedAuthority> authorities ;
