@@ -1,7 +1,10 @@
 package com.wms.setup.infrastructure.adapter.outbound.persistence;
 
+import com.wms.setup.infrastructure.adapter.outbound.persistence.app.entity.AppEntity;
+import com.wms.setup.infrastructure.annotations.CreatedAppId;
 import com.wms.setup.infrastructure.annotations.CreatedCompanyId;
 import com.wms.setup.infrastructure.annotations.CreatedDepartmentId;
+import com.wms.setup.infrastructure.config.AppEntityListener;
 import com.wms.setup.infrastructure.config.CompanyIdEntityListener;
 import com.wms.setup.infrastructure.config.DepartmentEntityListener;
 import jakarta.persistence.Column;
@@ -19,7 +22,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.time.Instant;
 
 @MappedSuperclass
-@EntityListeners({AuditingEntityListener.class, CompanyIdEntityListener.class, DepartmentEntityListener.class})
+@EntityListeners({AuditingEntityListener.class, CompanyIdEntityListener.class, DepartmentEntityListener.class, AppEntityListener.class})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -29,6 +32,7 @@ public abstract class AuditableJpaEntity implements SoftDeletable {
     private Integer isActive = 1;
 
     @Column(name = "app_id")
+    @CreatedAppId
     private Integer appId;
 
     @Column(name = "company_id")
