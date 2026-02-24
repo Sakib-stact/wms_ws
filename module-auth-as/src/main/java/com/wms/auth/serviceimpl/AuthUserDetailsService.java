@@ -65,6 +65,7 @@ public class AuthUserDetailsService implements UserDetailsService {
                     .id(user.getUserId())
                     .companyId(user.getCompanyId())
                     .departmentId(1)
+                    .appId(user.getAppId())
                     .roleAppAccess(roleAccess)
                     .build();
 
