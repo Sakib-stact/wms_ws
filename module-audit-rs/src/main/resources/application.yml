@@ -29,27 +29,6 @@ spring:
       max-file-size: 900MB
       max-request-size: 900MB
 
-  kafka:
-    bootstrap-servers: localhost:9092   # overridden per profile
-    consumer:
-      group-id: audit-ws-group
-      auto-offset-reset: earliest
-      enable-auto-commit: false
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      # Use String deserializer —  parse JSON manually with ObjectMapper in the listener
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      properties:
-        isolation.level: read_committed
-    listener:
-      ack-mode: manual_immediate
-      concurrency: 3
 
-gateway:
-    url: http://localhost:8880
-
-logging:
-  level:
-    org.springframework.kafka: DEBUG
-    org.apache.kafka: INFO
 
 

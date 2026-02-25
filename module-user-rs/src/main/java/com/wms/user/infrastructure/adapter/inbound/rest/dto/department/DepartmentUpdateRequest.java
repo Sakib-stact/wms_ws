@@ -13,7 +13,7 @@ public class DepartmentUpdateRequest {
     private String deptName;
 
     private Integer appId;
-//    private Integer companyId;
+    private Integer companyId;
     private Integer departmentId;
 }
 

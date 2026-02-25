@@ -2,7 +2,6 @@ package com.wms.user.infrastructure.adapter.inbound.rest.controller;
 
 import com.wms.commons.dto.ApiResponse;
 import com.wms.commons.utils.ResponseHandler;
-import com.wms.user.application.port.in.UserUseCase;
 import com.wms.user.application.service.UserService;
 import com.wms.user.infrastructure.adapter.inbound.rest.dto.user.UserRegistrationRequest;
 import com.wms.user.infrastructure.adapter.inbound.rest.dto.user.UserResponse;
@@ -31,14 +30,14 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 public class UserController {
 
-    private final UserUseCase userUseCase;
+    private final UserService userService;
 
     @Operation(summary = "Register a new user", description = "Public endpoint for user registration")
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<UserResponse>> register(@Valid @RequestBody UserRegistrationRequest request) {
         try {
             log.info("Registering new user: {}", request.getUserName());
-            UserEntity user = userUseCase.register(request);
+            UserEntity user = userService.register(request);
             return new ResponseEntity<>(
                     ResponseHandler.success("User registered successfully", UserMapper.toResponse(user)),
                     HttpStatus.CREATED
@@ -58,7 +57,7 @@ public class UserController {
     public ResponseEntity<ApiResponse<UserResponse>> create(@Valid @RequestBody UserRegistrationRequest request) {
         try {
             log.info("Creating new user: {}", request.getUserName());
-            UserEntity user = userUseCase.create(request);
+            UserEntity user = userService.create(request);
             return new ResponseEntity<>(
                     ResponseHandler.success("User created successfully", UserMapper.toResponse(user)),
                     HttpStatus.CREATED
@@ -80,7 +79,7 @@ public class UserController {
             @Valid @RequestBody UserUpdateRequest request) {
         try {
             log.info("Updating user with ID: {}", id);
-            UserEntity user = userUseCase.updatePartial(id, request);
+            UserEntity user = userService.updatePartial(id, request);
             return new ResponseEntity<>(
                     ResponseHandler.success("User updated successfully", UserMapper.toResponse(user)),
                     HttpStatus.OK
@@ -99,7 +98,7 @@ public class UserController {
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> getById(@PathVariable Long id) {
         log.info("Fetching user with ID: {}", id);
-        UserEntity user = userUseCase.getById(id);
+        UserEntity user = userService.getById(id);
         return new ResponseEntity<>(
                 ResponseHandler.success("User retrieved successfully", UserMapper.toResponse(user)),
                 HttpStatus.OK
@@ -111,7 +110,7 @@ public class UserController {
 //    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> getByUserName(@PathVariable String username) {
         log.info("Fetching user with username: {}", username);
-        UserEntity user = userUseCase.getByUserName(username);
+        UserEntity user = userService.getByUserName(username);
         return new ResponseEntity<>(
                 ResponseHandler.success("User retrieved successfully", UserMapper.toResponse(user)),
                 HttpStatus.OK
@@ -123,7 +122,7 @@ public class UserController {
 //    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> getByEmail(@PathVariable String email) {
         log.info("Fetching user with email: {}", email);
-        UserEntity user = userUseCase.getByEmail(email);
+        UserEntity user = userService.getByEmail(email);
         return new ResponseEntity<>(
                 ResponseHandler.success("User retrieved successfully", UserMapper.toResponse(user)),
                 HttpStatus.OK
@@ -135,7 +134,7 @@ public class UserController {
 //    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> getByUserCode(@PathVariable String code) {
         log.info("Fetching user with code: {}", code);
-        UserEntity user = userUseCase.getByUserCode(code);
+        UserEntity user = userService.getByUserCode(code);
         return new ResponseEntity<>(
                 ResponseHandler.success("User retrieved successfully", UserMapper.toResponse(user)),
                 HttpStatus.OK
@@ -147,7 +146,7 @@ public class UserController {
 //    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> list(@ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         log.info("Fetching all users with pagination");
-        Page<UserResponse> page = userUseCase.list(pageable).map(UserMapper::toResponse);
+        Page<UserResponse> page = userService.list(pageable).map(UserMapper::toResponse);
         return new ResponseEntity<>(
                 ResponseHandler.success(
                         "Users retrieved successfully",
@@ -168,7 +167,7 @@ public class UserController {
             @RequestParam(name = "q", required = false) String searchTerm,
             @PageableDefault(size = 20) Pageable pageable) {
         log.info("Searching users with term: {}", searchTerm);
-        Page<UserResponse> page = userUseCase.search(searchTerm, pageable).map(UserMapper::toResponse);
+        Page<UserResponse> page = userService.search(searchTerm, pageable).map(UserMapper::toResponse);
         return new ResponseEntity<>(
                 ResponseHandler.success(
                         "Users retrieved successfully",
@@ -187,7 +186,7 @@ public class UserController {
 //    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<ApiResponse<UserResponse>> delete(@PathVariable Long id) {
         log.info("Deleting user with ID: {}", id);
-        userUseCase.softDelete(id);
+        userService.softDelete(id);
         return new ResponseEntity<>(
                 ResponseHandler.success("User deleted successfully"),
                 HttpStatus.OK
@@ -201,7 +200,7 @@ public class UserController {
             @PathVariable Long id,
             @RequestParam UserStatus status) {
         log.info("Changing user status for ID: {} to {}", id, status);
-        UserEntity user = userUseCase.changeStatus(id, status);
+        UserEntity user = userService.changeStatus(id, status);
         return new ResponseEntity<>(
                 ResponseHandler.success("User status changed successfully", UserMapper.toResponse(user)),
                 HttpStatus.OK
