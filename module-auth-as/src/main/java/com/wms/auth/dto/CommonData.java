@@ -16,5 +16,4 @@ public class CommonData {
     private LocalDateTime updateDate;
     private Integer branchId;
     private Integer companyId;
-    private Integer appId;
 }

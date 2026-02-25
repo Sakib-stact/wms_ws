@@ -189,7 +189,6 @@ public class SecurityConfig {
                 context.getClaims().claim("id", user.getId());
                 context.getClaims().claim("companyId", user.getCompanyId());
                 context.getClaims().claim("departmentId", user.getDepartmentId());
-                context.getClaims().claim("appId", user.getAppId());
                 context.getClaims().claim("roleAccess", user.getRoleAppAccess());
             }
             if (OAuth2TokenType.ACCESS_TOKEN.equals(context.getTokenType())) {
