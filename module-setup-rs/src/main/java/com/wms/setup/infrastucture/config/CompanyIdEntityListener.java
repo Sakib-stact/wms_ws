@@ -1,0 +1,39 @@
+package com.wms.setup.infrastucture.config;
+
+import com.wms.setup.infrastucture.annotations.CreatedCompanyId;
+import jakarta.persistence.PrePersist;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
+
+import java.lang.reflect.Field;
+
+@Slf4j
+public class CompanyIdEntityListener {
+
+    @PrePersist
+    public void setCompanyId(Object entity) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !(auth.getPrincipal() instanceof Jwt jwt)) {
+            return;
+        }
+        Long companyId = jwt.getClaim("companyId");
+        if (companyId == null) return;
+        Class<?> clazz = entity.getClass();
+        while (clazz != null) {
+            for (Field field : clazz.getDeclaredFields()) {
+                if (field.isAnnotationPresent(CreatedCompanyId.class)) {
+                    field.setAccessible(true);
+                    try {
+                        field.set(entity, companyId.intValue());
+                    } catch (IllegalAccessException e) {
+                        log.error("setCompanyId: ", e);
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+            clazz = clazz.getSuperclass();
+        }
+    }
+}

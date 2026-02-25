@@ -32,7 +32,7 @@ public class BaseResourceServerSecurityConfig {
             "/webjars/**",
             "/v3/api-docs/**",
             "/swagger-ui/**",
-            "/api/v1/users/register"
+            "/api/v1/**"
     };
 
     @Bean
@@ -56,7 +56,7 @@ public class BaseResourceServerSecurityConfig {
                                 "/chat-ws/**"
                         ).permitAll()
                         .requestMatchers(AUTH_WHITELIST).permitAll()
-                        .anyRequest().permitAll()
+                        .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())))

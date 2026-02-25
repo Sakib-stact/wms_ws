@@ -31,9 +31,9 @@ public abstract class AuditableJpaEntity implements SoftDeletable {
     @Column(name = "app_id")
     private Integer appId;
 
-//    @Column(name = "company_id")
-//    @CreatedCompanyId
-//    private Integer companyId;
+    @Column(name = "company_id")
+    @CreatedCompanyId
+    private Integer companyId;
 
     @Column(name = "department_id")
     @CreatedDepartmentId

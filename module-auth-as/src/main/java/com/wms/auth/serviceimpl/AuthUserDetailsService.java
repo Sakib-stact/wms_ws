@@ -10,7 +10,6 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
@@ -18,10 +17,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@Service
+
 @Slf4j
 public class AuthUserDetailsService implements UserDetailsService {
-
     private @Autowired UserRepo repo;
 
     @Override
@@ -30,9 +28,7 @@ public class AuthUserDetailsService implements UserDetailsService {
 
         if(optUser.isPresent()){
             ScUsers user = optUser.get();
-            log.info("User Id: {}", user.getUserId());
             List<String> userRoles = repo.getUserRoles(user.getUserId()).stream().filter(Objects::nonNull).toList();
-            log.info("User roles: {}", userRoles);
             Optional<String> companyNo = repo.getCompanyNo(optUser.get().getCompanyId());
 
             Set<GrantedAuthority> authorities ;
