@@ -24,3 +24,4 @@ public interface RoomMapper {
     void updateEntity(RoomUpdateRequest request, @MappingTarget RoomEntity entity);
 
 }
+
