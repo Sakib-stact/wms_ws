@@ -1,16 +1,15 @@
-// File: application/service/UserService.java
 package com.wms.user.application.service;
 
 import com.wms.commons.exception.ActionFailedException;
 import com.wms.commons.exception.NotFoundException;
 import com.wms.commons.exception.ValidationFailedException;
+import com.wms.user.application.port.in.UserUseCase;
 import com.wms.user.application.port.out.UserRepositoryPort;
 import com.wms.user.infrastructure.adapter.inbound.rest.dto.user.UserRegistrationRequest;
 import com.wms.user.infrastructure.adapter.inbound.rest.dto.user.UserUpdateRequest;
 import com.wms.user.infrastructure.adapter.inbound.rest.mapper.UserMapper;
 import com.wms.user.infrastructure.adapter.outbound.persistence.user.entity.UserEntity;
 import com.wms.user.infrastructure.adapter.outbound.persistence.user.enums.UserStatus;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,12 +19,17 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Slf4j
-@RequiredArgsConstructor
-public class UserService {
+public class UserService implements UserUseCase {
 
     private final UserRepositoryPort repo;
     private final PasswordEncoder passwordEncoder;
 
+    public UserService(UserRepositoryPort repo, PasswordEncoder passwordEncoder) {
+        this.repo = repo;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Override
     @Transactional
     public UserEntity register(UserRegistrationRequest request) {
         log.info("Registering new user with username: {}", request.getUserName());
@@ -52,11 +56,13 @@ public class UserService {
         return savedUser;
     }
 
+    @Override
     @Transactional
     public UserEntity create(UserRegistrationRequest request) {
         return register(request);
     }
 
+    @Override
     @Transactional
     public UserEntity updatePartial(Long userId, UserUpdateRequest request) {
         log.info("Updating user with ID: {}", userId);
@@ -88,6 +94,7 @@ public class UserService {
         return updatedUser;
     }
 
+    @Override
     @Transactional(readOnly = true)
     public UserEntity getById(Long userId) {
         log.info("Fetching user with ID: {}", userId);
@@ -95,6 +102,7 @@ public class UserService {
                 .orElseThrow(() -> new NotFoundException("User not found with ID: " + userId));
     }
 
+    @Override
     @Transactional(readOnly = true)
     public UserEntity getByUserName(String userName) {
         log.info("Fetching user with username: {}", userName);
@@ -102,6 +110,7 @@ public class UserService {
                 .orElseThrow(() -> new NotFoundException("User not found with username: " + userName));
     }
 
+    @Override
     @Transactional(readOnly = true)
     public UserEntity getByEmail(String email) {
         log.info("Fetching user with email: {}", email);
@@ -109,6 +118,7 @@ public class UserService {
                 .orElseThrow(() -> new NotFoundException("User not found with email: " + email));
     }
 
+    @Override
     @Transactional(readOnly = true)
     public UserEntity getByUserCode(String userCode) {
         log.info("Fetching user with code: {}", userCode);
@@ -116,18 +126,21 @@ public class UserService {
                 .orElseThrow(() -> new NotFoundException("User not found with code: " + userCode));
     }
 
+    @Override
     @Transactional(readOnly = true)
     public Page<UserEntity> list(Pageable pageable) {
         log.info("Fetching all users with pagination");
         return repo.findAll(pageable);
     }
 
+    @Override
     @Transactional(readOnly = true)
     public Page<UserEntity> search(String searchTerm, Pageable pageable) {
         log.info("Searching users with term: {}", searchTerm);
         return repo.search(searchTerm, pageable);
     }
 
+    @Override
     @Transactional
     public void softDelete(Long userId) {
         log.info("Soft deleting user with ID: {}", userId);
@@ -144,6 +157,7 @@ public class UserService {
         }
     }
 
+    @Override
     @Transactional
     public void hardDelete(Long userId) {
         log.info("Hard deleting user with ID: {}", userId);
@@ -161,6 +175,7 @@ public class UserService {
         }
     }
 
+    @Override
     @Transactional
     public UserEntity changeStatus(Long userId, UserStatus newStatus) {
         log.info("Changing user status for ID: {} to {}", userId, newStatus);

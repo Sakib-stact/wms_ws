@@ -1,8 +1,8 @@
 package com.wms.setup.application.port.in;
 
-import com.wms.setup.infrastructure.adapter.inbound.rest.dto.company.CompanyCreateRequest;
-import com.wms.setup.infrastructure.adapter.inbound.rest.dto.company.CompanyResponse;
-import com.wms.setup.infrastructure.adapter.inbound.rest.dto.company.CompanyUpdateRequest;
+import com.wms.setup.infrastucture.adapter.inbound.rest.dto.company.CompanyCreateRequest;
+import com.wms.setup.infrastucture.adapter.inbound.rest.dto.company.CompanyResponse;
+import com.wms.setup.infrastucture.adapter.inbound.rest.dto.company.CompanyUpdateRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

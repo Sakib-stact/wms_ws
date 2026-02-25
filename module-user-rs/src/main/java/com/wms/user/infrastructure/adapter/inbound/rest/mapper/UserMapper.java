@@ -1,4 +1,3 @@
-// File: infrastructure/adapter/inbound/rest/mapper/UserMapper.java
 package com.wms.user.infrastructure.adapter.inbound.rest.mapper;
 
 import com.wms.user.infrastructure.adapter.inbound.rest.dto.user.UserRegistrationRequest;
@@ -79,13 +78,13 @@ public class UserMapper {
                 .gender(entity.getGender())
                 .avatarUrl(entity.getAvatarUrl())
                 .status(entity.getStatus())
-//                .companyId(Long.valueOf(entity.getCompanyId()))
-                .departmentId(Long.valueOf(entity.getDepartmentId()))
-//                .isActive(entity.getIsActive())
+                .companyId(entity.getCompanyId() != null ? entity.getCompanyId().longValue() : null)
+                .departmentId(entity.getDepartmentId() != null ? entity.getDepartmentId().longValue() : null)
+                .isActive(entity.getIsActive())
                 .createdAt(entity.getCreatedAt())
-//                .updatedAt(entity.getUpdatedAt())
-//                .createdBy(entity.getCreatedBy())
-//                .updatedBy(entity.getUpdatedBy())
+                .updatedAt(entity.getLastUpdatedAt())
+                .createdBy(entity.getEntryBy())
+                .updatedBy(entity.getLastUpdateBy())
                 .build();
     }
 }

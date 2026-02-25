@@ -20,7 +20,6 @@ public class UserDetailsImpl implements UserDetails {
     private final Integer companyId;
     private final Integer departmentId;
     private final String roleAppAccess;
-    private Integer appId;
 
     private String password;
 

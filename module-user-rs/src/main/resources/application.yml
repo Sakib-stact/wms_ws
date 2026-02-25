@@ -29,6 +29,21 @@ spring:
       max-file-size: 900MB
       max-request-size: 900MB
 
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: "true"
+        retry.backoff.ms: "1000"
+
+gateway:
+    url: http://localhost:8880
+
 
 
 
