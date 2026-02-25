@@ -16,8 +16,8 @@ public class DepartmentCreateRequest {
     @Size(max = 100)
     private String deptName;
 
-    @NotNull
-    private Integer companyId;
+//    @NotNull
+//    private Integer companyId;
 
     private Integer appId;
 }
