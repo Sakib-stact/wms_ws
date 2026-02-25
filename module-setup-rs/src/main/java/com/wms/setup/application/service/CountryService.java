@@ -20,66 +20,66 @@ public class CountryService implements CountryUseCase {
 
     private final CountryRepositoryPort countryRepoPort;
 
-    @Override
-    @Transactional
-    public CountryResponse create(CountryCreateRequest request) {
+//    @Override
+//    @Transactional
+//    public CountryResponse create(CountryCreateRequest request) {
+//
+//        log.info("Creating country with ISO: {}", request.getIso());
+//
+//        // Validate unique iso
+//        if (countryRepoPort.existsByIso(request.getIso())) {
+//            throw new IllegalArgumentException("Country with ISO '" + request.getIso() + "' already exists");
+//        }
+//
+//        Country country = new Country();
+//        country.setCountryName(request.getCountryName());
+//        country.setNiceName(request.getNiceName());
+//        country.setPhoneCode(request.getPhoneCode());
+//        country.setIsoNumcode(request.getIsoNumcode());
+//        country.setIso(request.getIso());
+//        country.setIso3(request.getIso3());
+//
+//
+//        Country saved = countryRepoPort.save(country);
+//
+//        log.info("Country created successfully with ID: {}", saved.getCountryId());
+//
+//        return toResponse(saved);
+//    }
 
-        log.info("Creating country with ISO: {}", request.getIso());
-
-        // Validate unique iso
-        if (countryRepoPort.existsByIso(request.getIso())) {
-            throw new IllegalArgumentException("Country with ISO '" + request.getIso() + "' already exists");
-        }
-
-        Country country = new Country();
-        country.setCountryName(request.getCountryName());
-        country.setNiceName(request.getNiceName());
-        country.setPhoneCode(request.getPhoneCode());
-        country.setIsoNumcode(request.getIsoNumcode());
-        country.setIso(request.getIso());
-        country.setIso3(request.getIso3());
-
-
-        Country saved = countryRepoPort.save(country);
-
-        log.info("Country created successfully with ID: {}", saved.getCountryId());
-
-        return toResponse(saved);
-    }
-
-    @Override
-    @Transactional
-    public CountryResponse update(Integer countryId, CountryUpdateRequest request) {
-
-        log.info("Updating country with ID: {}", countryId);
-
-        Country existing = countryRepoPort.findById(countryId)
-                .orElseThrow(() -> new IllegalArgumentException("Country not found with ID: " + countryId));
-
-        if (request.getCountryName() != null)
-            existing.setCountryName(request.getCountryName());
-
-        if (request.getNiceName() != null)
-            existing.setNiceName(request.getNiceName());
-
-        if (request.getPhoneCode() != null)
-            existing.setPhoneCode(request.getPhoneCode());
-
-        if (request.getIsoNumcode() != null)
-            existing.setIsoNumcode(request.getIsoNumcode());
-
-        if (request.getIso() != null)
-            existing.setIso(request.getIso());
-
-        if (request.getIso3() != null)
-            existing.setIso3(request.getIso3());
-
-        Country updated = countryRepoPort.save(existing);
-
-        log.info("Country updated successfully with ID: {}", countryId);
-
-        return toResponse(updated);
-    }
+//    @Override
+//    @Transactional
+//    public CountryResponse update(Integer countryId, CountryUpdateRequest request) {
+//
+//        log.info("Updating country with ID: {}", countryId);
+//
+//        Country existing = countryRepoPort.findById(countryId)
+//                .orElseThrow(() -> new IllegalArgumentException("Country not found with ID: " + countryId));
+//
+//        if (request.getCountryName() != null)
+//            existing.setCountryName(request.getCountryName());
+//
+//        if (request.getNiceName() != null)
+//            existing.setNiceName(request.getNiceName());
+//
+//        if (request.getPhoneCode() != null)
+//            existing.setPhoneCode(request.getPhoneCode());
+//
+//        if (request.getIsoNumcode() != null)
+//            existing.setIsoNumcode(request.getIsoNumcode());
+//
+//        if (request.getIso() != null)
+//            existing.setIso(request.getIso());
+//
+//        if (request.getIso3() != null)
+//            existing.setIso3(request.getIso3());
+//
+//        Country updated = countryRepoPort.save(existing);
+//
+//        log.info("Country updated successfully with ID: {}", countryId);
+//
+//        return toResponse(updated);
+//    }
 
     @Override
     @Transactional(readOnly = true)
