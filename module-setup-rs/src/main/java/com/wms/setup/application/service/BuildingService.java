@@ -34,7 +34,7 @@ public class BuildingService implements BuildingUseCase {
         BuildingEntity buildingEntity = BuildingEntity.builder()
                 .buildingCode(request.getBuildingCode())
                 .buildingName(request.getBuildingName())
-                .isActive(mapToEntityEnum(request.getIsActive()))
+                .isActive(request.getIsActive())
                 .build();
 
         BuildingEntity savedEntity = buildingRepoPort.save(buildingEntity);
@@ -58,9 +58,7 @@ public class BuildingService implements BuildingUseCase {
         if (request.getBuildingName() != null) {
             existing.setBuildingName(request.getBuildingName());
         }
-        if (request.getIsActive() != null) {
             existing.setIsActive(request.getIsActive());
-        }
 
         BuildingEntity updated = buildingRepoPort.save(existing);
         log.info("Building updated successfully with ID: {}", id);
@@ -99,19 +97,19 @@ public class BuildingService implements BuildingUseCase {
         log.info("Building with ID: {} deleted successfully", id);
     }
 
-    private BuildingEntity.EnumIsActive mapToEntityEnum(BuildingEntity.EnumIsActive isActive) {
-        if (isActive == null) {
-            return BuildingEntity.EnumIsActive.ACTIVE;
-        }
-        return isActive;
-    }
+//    private BuildingEntity.EnumIsActive mapToEntityEnum(BuildingEntity.EnumIsActive isActive) {
+//        if (isActive == null) {
+//            return BuildingEntity.EnumIsActive.ACTIVE;
+//        }
+//        return isActive;
+//    }
 
     private BuildingResponse toResponse(BuildingEntity building) {
         return BuildingResponse.builder()
                 .buildingId(building.getId())
                 .buildingCode(building.getBuildingCode())
                 .buildingName(building.getBuildingName())
-                .isActive(building.getIsActive().name())
+                .isActive(building.getIsActive())
                 .build();
     }
 }

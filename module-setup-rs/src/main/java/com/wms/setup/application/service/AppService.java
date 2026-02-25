@@ -5,6 +5,7 @@ import com.wms.setup.application.port.out.AppRepoPort;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.app.AppCreateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.app.AppResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.app.AppUpdateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.BuildingMapper;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.app.entity.AppEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,21 +32,13 @@ public class AppService implements AppUseCase {
         }
 
         // Build entity
-        AppEntity app = AppEntity.builder()
-                .appCode(request.getAppCode())
-                .appLabel(request.getAppLabel())
-                .appType(request.getAppType())
-                .targetedPlatform(request.getTargetedPlatform())
-                .versionCode(request.getVersionCode())
-                .versionSlNo(request.getVersionSlNo())
-                .lastUpdateType(request.getLastUpdateType())
-                .build();
+        AppEntity app = BuildingMapper.app(request);
 
         // Save
         AppEntity saved = appPort.save(app);
 
         log.info("App created successfully with ID: {}", saved.getAppId());
-        return toResponse(saved);
+        return BuildingMapper.toResponse(saved);
     }
 
     @Override
@@ -82,7 +75,7 @@ public class AppService implements AppUseCase {
         AppEntity updated = appPort.save(existing);
 
         log.info("App updated successfully with ID: {}", appId);
-        return toResponse(updated);
+        return BuildingMapper.toResponse(updated);
     }
 
     @Override
@@ -93,7 +86,7 @@ public class AppService implements AppUseCase {
         AppEntity app = appPort.findById(appId)
                 .orElseThrow(() -> new IllegalArgumentException("App not found with ID: " + appId));
 
-        return toResponse(app);
+        return BuildingMapper.toResponse(app);
     }
 
     @Override
@@ -121,15 +114,6 @@ public class AppService implements AppUseCase {
     // =========== Mapper ===========
 
     private AppResponse toResponse(AppEntity app) {
-        return AppResponse.builder()
-                .appId(app.getAppId())
-                .appCode(app.getAppCode())
-                .appLabel(app.getAppLabel())
-                .appType(app.getAppType())
-                .targetedPlatform(app.getTargetedPlatform())
-                .versionCode(app.getVersionCode())
-                .versionSlNo(app.getVersionSlNo())
-                .lastUpdateType(app.getLastUpdateType())
-                .build();
+        return BuildingMapper.toResponse(app);
     }
 }

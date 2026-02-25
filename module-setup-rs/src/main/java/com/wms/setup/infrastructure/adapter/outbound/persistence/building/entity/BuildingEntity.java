@@ -24,12 +24,16 @@ public class BuildingEntity {
     @Column(name = "building_name", nullable = false, length = 150)
     private String buildingName;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "is_active", nullable = false)
-    private EnumIsActive isActive;
+        @Column(name = "is_active", nullable = false)
+    private int isActive;
 
-    public enum EnumIsActive {
-        ACTIVE,
-        INACTIVE
-    }
+
+//    @Enumerated(EnumType.STRING)
+//    @Column(name = "is_active", nullable = false)
+//    private EnumIsActive isActive;
+//
+//    public enum EnumIsActive {
+//        ACTIVE,
+//        INACTIVE
+//    }
 }

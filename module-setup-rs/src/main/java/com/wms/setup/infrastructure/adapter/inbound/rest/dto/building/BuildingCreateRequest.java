@@ -22,5 +22,5 @@ public class BuildingCreateRequest {
     @Size(max = 150, message = "Building name must not exceed 150 characters")
     private String buildingName;
 
-    private BuildingEntity.EnumIsActive isActive;
+    private int isActive;
 }

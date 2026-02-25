@@ -13,5 +13,5 @@ public class BuildingResponse {
     private Long buildingId;
     private String buildingCode;
     private String buildingName;
-    private String isActive;
+    private int isActive;
 }
