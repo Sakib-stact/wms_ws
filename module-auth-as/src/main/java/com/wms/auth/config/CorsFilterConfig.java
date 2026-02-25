@@ -42,9 +42,13 @@ public class CorsFilterConfig implements Filter {
         }
     }
 
+
+
+
     @Override
     public void destroy() {
         log.info("Auth filer destroy");
         Filter.super.destroy();
     }
 }
+
