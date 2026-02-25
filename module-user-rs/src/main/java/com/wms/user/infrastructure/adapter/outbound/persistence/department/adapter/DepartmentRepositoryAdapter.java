@@ -42,11 +42,6 @@ public class DepartmentRepositoryAdapter implements DepartmentRepositoryPort {
     public void delete(DepartmentEntity entity) {
         repo.delete(entity);
     }
-
-
-
-    @Override public boolean existsByDeptCode(String code) { return repo.existsByDeptCode(code); }
-
 }
 
 

@@ -15,11 +15,3 @@ spring:
         jwt:
           issuer-uri: ${base.url}:8881/auth-ws
 
-  kafka:
-    bootstrap-servers: ${base.url}:9092
-gateway:
-    url: http://localhost:8880
-
-logging:
-    level:
-      org.springframework.boot.autoconfigure: DEBUG

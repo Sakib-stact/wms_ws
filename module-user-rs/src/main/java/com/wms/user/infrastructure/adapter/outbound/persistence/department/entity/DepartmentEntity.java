@@ -1,6 +1,5 @@
 package com.wms.user.infrastructure.adapter.outbound.persistence.department.entity;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.wms.user.infrastructure.annotations.CreatedCompanyId;
 import com.wms.user.infrastructure.config.CompanyIdEntityListener;
 import jakarta.persistence.*;
@@ -17,8 +16,6 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(
@@ -28,8 +25,8 @@ import java.util.List;
         },
         indexes = {
                 @Index(name = "idx_department_company", columnList = "company_id"),
-                @Index(name = "idx_department_code",    columnList = "dept_code"),
-                @Index(name = "idx_department_active",  columnList = "is_active")
+                @Index(name = "idx_department_code", columnList = "dept_code"),
+                @Index(name = "idx_department_active", columnList = "is_active")
         }
 )
 @SQLDelete(sql = "UPDATE department SET is_active = 0 WHERE dept_id = ?")
@@ -78,9 +75,6 @@ public class DepartmentEntity {
     @LastModifiedDate
     @Column(name = "last_updated_at", nullable = false, columnDefinition = "timestamp")
     private Instant lastUpdatedAt;
-
-    // Department → UserDepartment (one department can have many users)
-    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference("dept-userdepartments")
-    private List<UserDepartmentEntity> userDepartments = new ArrayList<>();
 }
+
+

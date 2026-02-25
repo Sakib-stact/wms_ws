@@ -3,7 +3,7 @@ package com.wms.user.domain.model;
 import lombok.Data;
 
 @Data
-public class Designation extends BaseEntity {
+public class Designation {
 
     private Long designationId;
     private String desigCode;

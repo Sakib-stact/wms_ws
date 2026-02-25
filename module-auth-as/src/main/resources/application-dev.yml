@@ -9,5 +9,5 @@ spring:
   security:
     oauth2:
       authorization-server:
-        issuer-uri: ${base.url}:8881/auth-ws
+        issuer: ${base.url}:8881/auth-ws
 

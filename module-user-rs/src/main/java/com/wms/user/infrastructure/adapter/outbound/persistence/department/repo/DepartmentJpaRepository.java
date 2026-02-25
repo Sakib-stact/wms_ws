@@ -15,8 +15,6 @@ public interface DepartmentJpaRepository extends JpaRepository<DepartmentEntity,
                or lower(d.deptName) like lower(concat('%', :q, '%'))
             """)
     Page<DepartmentEntity> search(@Param("q") String q, Pageable pageable);
-
-    boolean existsByDeptCode(String deptCode);
 }
 
 

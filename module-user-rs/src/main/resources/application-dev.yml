@@ -13,12 +13,6 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-#          issuer-uri: http://192.168.100.29:8881/auth-ws
+          #issuer-uri: http://192.168.100.38:8881/auth-ws
           issuer-uri: ${base.url}:8881/auth-ws
-
-  kafka:
-    bootstrap-servers: ${base.url}:9092
-
-gateway:
-  url: http://localhost:8880
 
