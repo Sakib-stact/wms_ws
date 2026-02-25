@@ -1,4 +1,3 @@
-// File: infrastructure/adapter/inbound/rest/dto/user/UserResponse.java
 package com.wms.user.infrastructure.adapter.inbound.rest.dto.user;
 
 import com.wms.user.infrastructure.adapter.outbound.persistence.user.enums.Gender;
@@ -30,11 +29,11 @@ public class UserResponse {
     private Gender gender;
     private String avatarUrl;
     private UserStatus status;
+    private Integer isActive;
     private Long companyId;
     private Long departmentId;
-//    private Boolean isActive;
-    private Instant createdAt;
-    private Instant updatedAt;
     private Long createdBy;
+    private Instant createdAt;
     private Long updatedBy;
+    private Instant updatedAt;
 }
