@@ -12,6 +12,10 @@ public interface DepartmentRepositoryPort {
     Page<DepartmentEntity> findAll(Pageable pageable);
     Page<DepartmentEntity> search(String q, Pageable pageable);
     void delete(DepartmentEntity entity);
+
+
+    boolean existsByDeptCode(String deptCode);
+
 }
 
 
