@@ -28,57 +28,57 @@ public class CountryController {
 
     private final CountryUseCase countryUseCase;
 
-    @Operation(
-            summary = "Create new country",
-            description = "Create a new country configuration"
-    )
-    @PostMapping
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<CountryResponse>> create(
-            @Valid @RequestBody CountryCreateRequest request) {
+//    @Operation(
+//            summary = "Create new country",
+//            description = "Create a new country configuration"
+//    )
+//    @PostMapping
+//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
+//    public ResponseEntity<ApiResponse<CountryResponse>> create(
+//            @Valid @RequestBody CountryCreateRequest request) {
+//
+//        try {
+//            log.info("Creating new country with ISO: {}", request.getIso());
+//
+//            CountryResponse response = countryUseCase.create(request);
+//            return new ResponseEntity<>(
+//                    ResponseHandler.success("Country created successfully", response),
+//                    HttpStatus.CREATED
+//            );
+//        } catch (RuntimeException ex) {
+//            log.error("Country creation failed: {}", ex.getMessage());
+//
+//            return new ResponseEntity<>(
+//                    ResponseHandler.error("Country creation failed", 409, ex),
+//                    HttpStatus.CONFLICT
+//            );
+//        }
+//    }
 
-        try {
-            log.info("Creating new country with ISO: {}", request.getIso());
-
-            CountryResponse response = countryUseCase.create(request);
-            return new ResponseEntity<>(
-                    ResponseHandler.success("Country created successfully", response),
-                    HttpStatus.CREATED
-            );
-        } catch (RuntimeException ex) {
-            log.error("Country creation failed: {}", ex.getMessage());
-
-            return new ResponseEntity<>(
-                    ResponseHandler.error("Country creation failed", 409, ex),
-                    HttpStatus.CONFLICT
-            );
-        }
-    }
-
-    @Operation(
-            summary = "Update country",
-            description = "Partially update existing country"
-    )
-    @PatchMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<CountryResponse>> update(
-            @PathVariable Integer id,
-            @Valid @RequestBody CountryUpdateRequest request) {
-
-        try {
-            log.info("Updating country with ID: {}", id);
-            CountryResponse response = countryUseCase.update(id, request);
-            return ResponseEntity.ok(
-                    ResponseHandler.success("Country updated successfully", response)
-            );
-        } catch (RuntimeException ex) {
-            log.error("Country update failed: {}", ex.getMessage());
-            return new ResponseEntity<>(
-                    ResponseHandler.error("Country update failed", 409, ex),
-                    HttpStatus.CONFLICT
-            );
-        }
-    }
+//    @Operation(
+//            summary = "Update country",
+//            description = "Partially update existing country"
+//    )
+//    @PatchMapping("/{id}")
+//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
+//    public ResponseEntity<ApiResponse<CountryResponse>> update(
+//            @PathVariable Integer id,
+//            @Valid @RequestBody CountryUpdateRequest request) {
+//
+//        try {
+//            log.info("Updating country with ID: {}", id);
+//            CountryResponse response = countryUseCase.update(id, request);
+//            return ResponseEntity.ok(
+//                    ResponseHandler.success("Country updated successfully", response)
+//            );
+//        } catch (RuntimeException ex) {
+//            log.error("Country update failed: {}", ex.getMessage());
+//            return new ResponseEntity<>(
+//                    ResponseHandler.error("Country update failed", 409, ex),
+//                    HttpStatus.CONFLICT
+//            );
+//        }
+//    }
 
     @Operation(
             summary = "Get country by ID",
