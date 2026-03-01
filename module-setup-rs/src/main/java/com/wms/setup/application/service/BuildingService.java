@@ -5,6 +5,7 @@ import com.wms.setup.application.port.out.BuildingRepoPort;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.building.BuildingCreateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.building.BuildingResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.building.BuildingUpdateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.BuildingMapper;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.building.entity.BuildingEntity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -16,30 +17,28 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class BuildingService implements BuildingUseCase {
     private final BuildingRepoPort buildingRepoPort;
+    private final BuildingMapper buildingMapper;
 
-    public BuildingService(BuildingRepoPort buildingRepoPort) {
+    public BuildingService(BuildingRepoPort buildingRepoPort, BuildingMapper buildingMapper) {
         this.buildingRepoPort = buildingRepoPort;
+        this.buildingMapper = buildingMapper;
     }
 
     @Override
     @Transactional
     public BuildingResponse create(BuildingCreateRequest request) {
-        log.info("Creating building with code: {}", request.getBuildingCode());
+        log.info("Creating building with code: {}", request.buildingCode());
 
-        if (buildingRepoPort.existsByBuildingCode(request.getBuildingCode())) {
-            log.warn("Building with code '{}' already exists", request.getBuildingCode());
-            throw new IllegalArgumentException("Building with code '" + request.getBuildingCode() + "' already exists");
+        if (buildingRepoPort.existsByBuildingCode(request.buildingCode())) {
+            log.warn("Building with code '{}' already exists", request.buildingCode());
+            throw new IllegalArgumentException("Building with code '" + request.buildingCode() + "' already exists");
         }
 
-        BuildingEntity buildingEntity = BuildingEntity.builder()
-                .buildingCode(request.getBuildingCode())
-                .buildingName(request.getBuildingName())
-                .isActive(mapToEntityEnum(request.getIsActive()))
-                .build();
+        BuildingEntity buildingEntity = buildingMapper.toEntity(request);
 
         BuildingEntity savedEntity = buildingRepoPort.save(buildingEntity);
         log.info("Building created successfully with ID: {}", savedEntity.getId());
-        return toResponse(savedEntity);
+        return buildingMapper.toResponse(savedEntity);
     }
 
     @Override
@@ -52,26 +51,26 @@ public class BuildingService implements BuildingUseCase {
                     log.warn("Building not found with ID: {}", id);
                     return new IllegalArgumentException("Building not found with ID: " + id);
                 });
-        if (request.getBuildingCode() != null) {
-           existing.setBuildingCode(request.getBuildingCode());
+        if (request.buildingCode() != null) {
+           existing.setBuildingCode(request.buildingCode());
         }
-        if (request.getBuildingName() != null) {
-            existing.setBuildingName(request.getBuildingName());
+        if (request.buildingName() != null) {
+            existing.setBuildingName(request.buildingName());
         }
-        if (request.getIsActive() != null) {
-            existing.setIsActive(request.getIsActive());
+        if (request.isActive()>-1) {
+            existing.setIsActive(request.isActive());
         }
 
         BuildingEntity updated = buildingRepoPort.save(existing);
         log.info("Building updated successfully with ID: {}", id);
-        return toResponse(updated);
+        return buildingMapper.toResponse(updated);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<BuildingResponse> getAll(Pageable pageable) {
         log.info("Fetching all buildings with page: {}, size: {}", pageable.getPageNumber(), pageable.getPageSize());
-        return buildingRepoPort.getAll(pageable).map(this::toResponse);
+        return buildingRepoPort.getAll(pageable).map(buildingMapper::toResponse);
     }
 
     @Override
@@ -79,7 +78,7 @@ public class BuildingService implements BuildingUseCase {
     public BuildingResponse getById(Long id) {
         log.info("Fetching building with ID: {}", id);
         return buildingRepoPort.findById(id)
-                .map(this::toResponse)
+                .map(buildingMapper::toResponse)
                 .orElseThrow(() -> {
                     log.warn("Building not found with ID: {}", id);
                     return new IllegalArgumentException("Building with ID '" + id + "' not found");
@@ -99,19 +98,5 @@ public class BuildingService implements BuildingUseCase {
         log.info("Building with ID: {} deleted successfully", id);
     }
 
-    private BuildingEntity.EnumIsActive mapToEntityEnum(BuildingEntity.EnumIsActive isActive) {
-        if (isActive == null) {
-            return BuildingEntity.EnumIsActive.ACTIVE;
-        }
-        return isActive;
-    }
 
-    private BuildingResponse toResponse(BuildingEntity building) {
-        return BuildingResponse.builder()
-                .buildingId(building.getId())
-                .buildingCode(building.getBuildingCode())
-                .buildingName(building.getBuildingName())
-                .isActive(building.getIsActive().name())
-                .build();
-    }
 }

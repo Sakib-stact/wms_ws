@@ -36,7 +36,7 @@ public class BuildingController {
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<BuildingResponse>> create(@Valid @RequestBody BuildingCreateRequest request) {
         try {
-            log.info("Creating new building with code: {}", request.getBuildingCode());
+            log.info("Creating new building with code: {}", request.buildingCode());
 
             BuildingResponse response = buildingUseCase.create(request);
             return new ResponseEntity<>(

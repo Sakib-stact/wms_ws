@@ -21,19 +21,19 @@ public class AppPersistenceAdapter implements AppRepoPort {
     public AppEntity save(AppEntity app) {
         AppEntity entity = toEntity(app);
         AppEntity saved = appRepository.save(entity);
-        return toDomain(saved);
+        return toEntity(saved);
     }
 
     @Override
     public Optional<AppEntity> findById(Long appId) {
         return appRepository.findById(appId)
-                .map(this::toDomain);
+                .map(this::toEntity);
     }
 
     @Override
     public Page<AppEntity> findAll(Pageable pageable) {
         return appRepository.findAll(pageable)
-                .map(this::toDomain);
+                .map(this::toEntity);
     }
 
     @Override
@@ -59,18 +59,5 @@ public class AppPersistenceAdapter implements AppRepoPort {
         entity.setVersionSlNo(app.getVersionSlNo());
         entity.setLastUpdateType(app.getLastUpdateType());
         return entity;
-    }
-
-    private AppEntity toDomain(AppEntity entity) {
-        return AppEntity.builder()
-                .appId(entity.getAppId())
-                .appCode(entity.getAppCode())
-                .appLabel(entity.getAppLabel())
-                .appType(entity.getAppType())
-                .targetedPlatform(entity.getTargetedPlatform())
-                .versionCode(entity.getVersionCode())
-                .versionSlNo(entity.getVersionSlNo())
-                .lastUpdateType(entity.getLastUpdateType())
-                .build();
     }
 }

@@ -1,5 +1,6 @@
 package com.wms.setup.infrastructure.adapter.outbound.persistence.building.entity;
 
+import com.wms.setup.infrastructure.adapter.outbound.persistence.AuditableJpaEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,7 +13,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "setup_building")
-public class BuildingEntity {
+public class BuildingEntity extends AuditableJpaEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "building_id", nullable = false)
@@ -24,12 +25,7 @@ public class BuildingEntity {
     @Column(name = "building_name", nullable = false, length = 150)
     private String buildingName;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "is_active", nullable = false)
-    private EnumIsActive isActive;
+    @Column(name = "number_of_floors", nullable = false, length = 3)
+    private Integer numberOfFloors;
 
-    public enum EnumIsActive {
-        ACTIVE,
-        INACTIVE
-    }
 }
