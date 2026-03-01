@@ -2,26 +2,33 @@ package com.wms.setup.application.service;
 
 import com.wms.setup.application.port.in.BuildingUseCase;
 import com.wms.setup.application.port.out.BuildingRepoPort;
+import com.wms.setup.application.port.out.FloorRepoPort;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.building.BuildingCreateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.building.BuildingResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.building.BuildingUpdateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.BuildingMapper;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.building.entity.BuildingEntity;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.floor.entity.FloorEntity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.stream.IntStream;
+
 @Slf4j
 @Service
 public class BuildingService implements BuildingUseCase {
     private final BuildingRepoPort buildingRepoPort;
     private final BuildingMapper buildingMapper;
+    private final FloorRepoPort floorRepoPort;
 
-    public BuildingService(BuildingRepoPort buildingRepoPort, BuildingMapper buildingMapper) {
+    public BuildingService(BuildingRepoPort buildingRepoPort, BuildingMapper buildingMapper, FloorRepoPort floorRepoPort) {
         this.buildingRepoPort = buildingRepoPort;
         this.buildingMapper = buildingMapper;
+        this.floorRepoPort = floorRepoPort;
     }
 
     @Override
@@ -35,8 +42,21 @@ public class BuildingService implements BuildingUseCase {
         }
 
         BuildingEntity buildingEntity = buildingMapper.toEntity(request);
-
         BuildingEntity savedEntity = buildingRepoPort.save(buildingEntity);
+
+        // Auto-generate floor shells
+        if (request.numberOfFloors() != null && request.numberOfFloors() > 0) {
+            List<FloorEntity> floors = IntStream.rangeClosed(1, request.numberOfFloors())
+                    .mapToObj(i -> FloorEntity.builder()
+                            .floorCode(savedEntity.getBuildingCode() + "-L" + i)
+                            .floorName("Level " + i)
+                            .building(savedEntity)
+                            .build())
+                    .toList();
+            floorRepoPort.saveAll(floors);
+            log.info("Auto-generated {} floors for building ID: {}", floors.size(), savedEntity.getId());
+        }
+
         log.info("Building created successfully with ID: {}", savedEntity.getId());
         return buildingMapper.toResponse(savedEntity);
     }
