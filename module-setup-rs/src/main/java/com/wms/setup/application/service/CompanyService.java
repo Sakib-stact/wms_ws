@@ -5,11 +5,11 @@ import com.wms.commons.exception.NotFoundException;
 import com.wms.commons.exception.ValidationFailedException;
 import com.wms.setup.application.port.in.CompanyUseCase;
 import com.wms.setup.application.port.out.CompanyRepositoryPort;
-import com.wms.setup.infrastucture.adapter.inbound.rest.dto.company.CompanyCreateRequest;
-import com.wms.setup.infrastucture.adapter.inbound.rest.dto.company.CompanyResponse;
-import com.wms.setup.infrastucture.adapter.inbound.rest.dto.company.CompanyUpdateRequest;
-import com.wms.setup.infrastucture.adapter.inbound.rest.mapper.CompanyMapper;
-import com.wms.setup.infrastucture.adapter.outbound.persistence.company.entity.CompanyEntity;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.company.CompanyCreateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.company.CompanyResponse;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.company.CompanyUpdateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.CompanyMapper;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.company.entity.CompanyEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -121,3 +121,4 @@ public class CompanyService implements CompanyUseCase {
 
 
 }
+

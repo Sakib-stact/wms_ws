@@ -8,9 +8,9 @@ import org.springframework.data.domain.Pageable;
 
 public interface CountryUseCase {
 
-    CountryResponse create(CountryCreateRequest request);
+    //CountryResponse create(CountryCreateRequest request);
 
-    CountryResponse update(Integer countryId, CountryUpdateRequest request);
+    //CountryResponse update(Integer countryId, CountryUpdateRequest request);
 
     CountryResponse getById(Integer countryId);
 
