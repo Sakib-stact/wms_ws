@@ -28,8 +28,9 @@ import org.hibernate.annotations.SQLRestriction;
 public class RoomEntity extends AuditableJpaEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "room_id")
+    @Column(name = "room_id", nullable = false,length = 14)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_ROOM_ID")
+    @SequenceGenerator(name = "SEQ_ROOM_ID", sequenceName = "SEQ_ROOM_SETUP", allocationSize = 1)
     private Long roomId;
 
     @Column(name = "room_code", length = 10)
