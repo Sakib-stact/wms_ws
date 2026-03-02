@@ -4,10 +4,10 @@ import com.wms.setup.application.port.out.FloorRepoPort;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorCreateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.FloorMapper;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.building.entity.BuildingEntity;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.building.repo.BuildingJpaRepo;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.floor.entity.FloorEntity;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.floor.repo.FloorJpaRepo;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -15,12 +15,14 @@ import java.util.List;
 public class FloorPersistanceAdapter implements FloorRepoPort {
 
     private FloorJpaRepo jpaRepo;
+    private BuildingJpaRepo buildingJpaRepo;
 
 //    @Autowired
 //    private ModelMapper modelMapper;
 
-    public FloorPersistanceAdapter(FloorJpaRepo jpaRepo) {
+    public FloorPersistanceAdapter(FloorJpaRepo jpaRepo,BuildingJpaRepo buildingJpaRepo) {
         this.jpaRepo = jpaRepo;
+        this.buildingJpaRepo = buildingJpaRepo;
     }
 
     @Override
@@ -30,7 +32,12 @@ public class FloorPersistanceAdapter implements FloorRepoPort {
 
     @Override
     public void save(FloorCreateRequest floorCreateRequest) {
-        FloorEntity entity = FloorMapper.floor(floorCreateRequest);
+        BuildingEntity building = buildingJpaRepo
+                .findById(floorCreateRequest.getBuildingId())
+                .orElseThrow(() ->
+                        new RuntimeException("Building not found with id: "
+                                + floorCreateRequest.getBuildingId()));
+        FloorEntity entity = FloorMapper.floor(floorCreateRequest,building);
         jpaRepo.save(entity);
     }
 

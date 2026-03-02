@@ -4,7 +4,7 @@ import com.wms.setup.infrastructure.adapter.outbound.persistence.building.entity
 
 public class FloorCreateRequest {
     private String floorCode;
-    private BuildingEntity building;
+    private long buildingId;
     private String floorName;
     private double floorLengthInMeter;
     private double floorWidthInMeter;
@@ -12,13 +12,13 @@ public class FloorCreateRequest {
     private double usableAreaInSqm;
     private int isActive;
 
-    public FloorCreateRequest(String floorCode, BuildingEntity building, String floorName, double floorLengthInMeter, double floorWidthInMeter, double floorHeightInMeter, double usableAreaInSqm, int isActive) {
+    public FloorCreateRequest(String floorCode, int buildingId, String floorName, double floorLengthInMeter, double floorHeightInMeter, double floorWidthInMeter, double usableAreaInSqm, int isActive) {
         this.floorCode = floorCode;
-        this.building = building;
+        this.buildingId = buildingId;
         this.floorName = floorName;
         this.floorLengthInMeter = floorLengthInMeter;
-        this.floorWidthInMeter = floorWidthInMeter;
         this.floorHeightInMeter = floorHeightInMeter;
+        this.floorWidthInMeter = floorWidthInMeter;
         this.usableAreaInSqm = usableAreaInSqm;
         this.isActive = isActive;
     }
@@ -34,12 +34,12 @@ public class FloorCreateRequest {
         this.floorCode = floorCode;
     }
 
-    public BuildingEntity getBuilding() {
-        return building;
+    public long getBuildingId() {
+        return buildingId;
     }
 
-    public void setBuilding(BuildingEntity building) {
-        this.building = building;
+    public void setBuildingId(long buildingId) {
+        this.buildingId = buildingId;
     }
 
     public String getFloorName() {
