@@ -5,6 +5,7 @@ import com.wms.setup.application.port.out.AppRepoPort;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.app.AppCreateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.app.AppResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.app.AppUpdateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.AppMapper;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.app.entity.AppEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,33 +20,26 @@ import org.springframework.transaction.annotation.Transactional;
 public class AppService implements AppUseCase {
 
     private final AppRepoPort appPort;
+    private  final AppMapper appMapper;
 
     @Override
     @Transactional
     public AppResponse create(AppCreateRequest request) {
-        log.info("Creating app with code: {}", request.getAppCode());
+        log.info("Creating app with code: {}",request.appCode());
 
         // Validate unique app code
-        if (appPort.existsByAppCode(request.getAppCode())) {
-            throw new IllegalArgumentException("App with code '" + request.getAppCode() + "' already exists");
+        if (appPort.existsByAppCode(request.appCode())) {
+            throw new IllegalArgumentException("App with code '" + request.appCode() + "' already exists");
         }
 
         // Build entity
-        AppEntity app = AppEntity.builder()
-                .appCode(request.getAppCode())
-                .appLabel(request.getAppLabel())
-                .appType(request.getAppType())
-                .targetedPlatform(request.getTargetedPlatform())
-                .versionCode(request.getVersionCode())
-                .versionSlNo(request.getVersionSlNo())
-                .lastUpdateType(request.getLastUpdateType())
-                .build();
+        AppEntity app = appMapper.toEntity(request);
 
         // Save
         AppEntity saved = appPort.save(app);
 
         log.info("App created successfully with ID: {}", saved.getAppId());
-        return toResponse(saved);
+        return appMapper.toResponse(saved);
     }
 
     @Override
@@ -58,31 +52,31 @@ public class AppService implements AppUseCase {
                 .orElseThrow(() -> new IllegalArgumentException("App not found with ID: " + appId));
 
         // Update fields (only non-null values)
-        if (request.getAppLabel() != null) {
-            existing.setAppLabel(request.getAppLabel());
+        if (request.appLabel() != null) {
+            existing.setAppLabel(request.appLabel());
         }
-        if (request.getAppType() != null) {
-            existing.setAppType(request.getAppType());
+        if (request.appType() != null) {
+            existing.setAppType(request.appType());
         }
-        if (request.getTargetedPlatform() != null) {
-            existing.setTargetedPlatform(request.getTargetedPlatform());
+        if (request.targetedPlatform() != null) {
+            existing.setTargetedPlatform(request.targetedPlatform());
         }
-        if (request.getVersionCode() != null) {
-            existing.setVersionCode(request.getVersionCode());
+        if (request.versionCode() != null) {
+            existing.setVersionCode(request.versionCode());
         }
-        if (request.getVersionSlNo() != null) {
-            existing.setVersionSlNo(request.getVersionSlNo());
+        if (request.versionSlNo() != null) {
+            existing.setVersionSlNo(request.versionSlNo());
         }
 
-        if (request.getLastUpdateType() != null) {
-            existing.setLastUpdateType(request.getLastUpdateType());
+        if (request.lastUpdateType() != null) {
+            existing.setLastUpdateType(request.lastUpdateType());
         }
 
         // Save
         AppEntity updated = appPort.save(existing);
 
         log.info("App updated successfully with ID: {}", appId);
-        return toResponse(updated);
+        return appMapper.toResponse(updated);
     }
 
     @Override
@@ -93,7 +87,7 @@ public class AppService implements AppUseCase {
         AppEntity app = appPort.findById(appId)
                 .orElseThrow(() -> new IllegalArgumentException("App not found with ID: " + appId));
 
-        return toResponse(app);
+        return appMapper.toResponse(app);
     }
 
     @Override
@@ -101,8 +95,7 @@ public class AppService implements AppUseCase {
     public Page<AppResponse> getAll(Pageable pageable) {
         log.info("Fetching all apps with page: {}, size: {}", pageable.getPageNumber(), pageable.getPageSize());
 
-        return appPort.findAll(pageable)
-                .map(this::toResponse);
+        return appPort.findAll(pageable).map(appMapper::toResponse);
     }
 
     @Override
@@ -118,18 +111,4 @@ public class AppService implements AppUseCase {
         log.info("App deleted successfully with ID: {}", appId);
     }
 
-    // =========== Mapper ===========
-
-    private AppResponse toResponse(AppEntity app) {
-        return AppResponse.builder()
-                .appId(app.getAppId())
-                .appCode(app.getAppCode())
-                .appLabel(app.getAppLabel())
-                .appType(app.getAppType())
-                .targetedPlatform(app.getTargetedPlatform())
-                .versionCode(app.getVersionCode())
-                .versionSlNo(app.getVersionSlNo())
-                .lastUpdateType(app.getLastUpdateType())
-                .build();
-    }
 }
