@@ -1,6 +1,5 @@
 base:
-  url: http://54.241.200.172
-
+  url: http://192.168.100.73
 server:
   port: 8885
 
@@ -14,4 +13,4 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: ${base.url}/auth-ws
+          issuer-uri: ${base.url}:8881/auth-ws
