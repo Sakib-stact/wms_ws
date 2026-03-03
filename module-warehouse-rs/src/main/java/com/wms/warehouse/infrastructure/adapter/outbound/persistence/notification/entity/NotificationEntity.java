@@ -1,6 +1,7 @@
 package com.wms.warehouse.infrastructure.adapter.outbound.persistence.notification.entity;
 
 import com.wms.warehouse.infrastructure.adapter.outbound.persistence.AuditableJpaEntity;
+import com.wms.warehouse.infrastructure.adapter.outbound.persistence.requisition.entity.RequisitionEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.SQLDelete;
@@ -11,8 +12,8 @@ import java.time.OffsetDateTime;
 
 @Entity
 @Table(name = "TR_NOTIFICATION")
-@SQLDelete(sql = "UPDATE TR_NOTIFICATION SET is_active = 0 WHERE notification_id = ?")
-@SQLRestriction("is_active = 1")
+@SQLDelete(sql = "UPDATE TR_NOTIFICATION SET IS_ACTIVE = 0 WHERE NOTIFICATION_ID = ?")
+@SQLRestriction("IS_ACTIVE = 1")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,44 +21,54 @@ import java.time.OffsetDateTime;
 public class NotificationEntity extends AuditableJpaEntity {
 
     @Id
-    @Column(name = "NOTIFICATION_ID", nullable = false)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_NOTIFICATION_ID")
     @SequenceGenerator(
             name = "SEQ_NOTIFICATION_ID",
             sequenceName = "SEQ_TR_NOTIFICATION",
             allocationSize = 1
     )
+    @Column(name = "NOTIFICATION_ID", nullable = false)
     private Long notificationId;
 
-    @Column(name = "REQ_ID")
-    private Integer reqId;
+//    @Column(name = "REQ_ID")
+//    private Long reqId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "REQ_ID",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "FK_REQ_STATUS_REQ")
+    )
+    private RequisitionEntity requisition;
 
     @Column(name = "SUPPLIER_ID")
-    private Integer supplierId;
+    private Long supplierId;
 
     @Column(name = "MANUFACTURE_ID")
-    private Integer manufactureId;
+    private Long manufactureId;
 
-    @Column(name = "ORDER_QTY")
+    @Column(name = "COUNTRY_ORIGIN_ID")
+    private Long countryOriginId;
+
+    // NORMAL COLUMNS
+
+    @Column(name = "ORDER_QTY", precision = 14)
     private Double orderQty;
 
     @Column(name = "ORDER_DATE")
     private LocalDate orderDate;
 
     @Column(name = "EXPECTED_DELIVERY_DATE")
-    private OffsetDateTime expectedDeliveryDate; // UTC time
+    private OffsetDateTime expectedDeliveryDate;
 
     @Column(name = "TRANSPORT_TYPE", length = 1)
-    private String transportType; // A=Air, S=Ship, R=Road
+    private String transportType;
 
     @Column(name = "NOTIFICATION_NOTE", length = 500)
     private String notificationNote;
 
     @Column(name = "ORDER_NO", length = 25)
     private String orderNo;
-
-    @Column(name = "COUNTRY_ORIGIN_ID")
-    private Integer countryOriginId;
 
     @Column(name = "INVOICE_NO", length = 25)
     private String invoiceNo;

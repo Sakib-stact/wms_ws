@@ -14,9 +14,8 @@ public interface RequisitionStatusJpaRepo extends JpaRepository<RequisitionStatu
     @Query("""
     SELECT r FROM RequisitionStatusEntity r
     WHERE r.isActive = 1
-      AND (
-            LOWER(CAST(r.reqId AS string)) LIKE LOWER(CONCAT('%', :searchTerm, '%'))
-          )
+    AND LOWER(CAST(r.requisition.reqId AS string))
+        LIKE LOWER(CONCAT('%', :searchTerm, '%'))
 """)
     Page<RequisitionStatusEntity> search(@Param("searchTerm") String searchTerm, Pageable pageable);
 }

@@ -9,9 +9,8 @@ import lombok.Setter;
 @Setter
 public class RequisitionStatusCreateRequest {
 
-    @NotNull(message = "Requisition ID is required")
     @Positive(message = "Requisition ID must be positive")
-    private Integer reqId;
+    private Long reqId;
 
     @Positive(message = "Status value must be positive")
     private Integer status;

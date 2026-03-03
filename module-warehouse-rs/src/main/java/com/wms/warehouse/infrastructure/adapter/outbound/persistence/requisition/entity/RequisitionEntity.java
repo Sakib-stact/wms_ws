@@ -35,7 +35,7 @@ public class RequisitionEntity extends AuditableJpaEntity {
             sequenceName = "SEQ_TR_REQUISITION",
             allocationSize = 1
     )
-    private Integer reqId;
+    private Long reqId;
 
     @Column(name = "REQ_NO", length = 20)
     private String reqNo;

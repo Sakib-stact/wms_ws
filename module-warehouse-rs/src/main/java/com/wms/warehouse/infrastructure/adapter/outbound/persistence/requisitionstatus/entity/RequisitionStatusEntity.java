@@ -1,6 +1,7 @@
 package com.wms.warehouse.infrastructure.adapter.outbound.persistence.requisitionstatus.entity;
 
 import com.wms.warehouse.infrastructure.adapter.outbound.persistence.AuditableJpaEntity;
+import com.wms.warehouse.infrastructure.adapter.outbound.persistence.requisition.entity.RequisitionEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -29,8 +30,13 @@ public class RequisitionStatusEntity extends AuditableJpaEntity {
     )
     private Long reqStatusId;
 
-    @Column(name = "REQ_ID", length = 14)
-    private Integer reqId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "REQ_ID",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "FK_REQ_STATUS_REQ")
+    )
+    private RequisitionEntity requisition;
 
     @Column(name = "STATUS", length = 2)
     private Integer status;
