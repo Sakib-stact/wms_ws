@@ -9,7 +9,7 @@ import java.time.Instant;
 @Setter
 public class RequisitionResponse {
 
-    private Integer reqId;
+    private Long reqId;
     private String reqNo;
     private Long materialId;
     private Double reqQty;

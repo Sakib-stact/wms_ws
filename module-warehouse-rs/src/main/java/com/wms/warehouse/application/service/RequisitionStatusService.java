@@ -1,10 +1,13 @@
 package com.wms.warehouse.application.service;
 
 import com.wms.warehouse.application.port.in.RequisitionStatusUseCase;
+import com.wms.warehouse.application.port.out.NotificationRepoPort;
+import com.wms.warehouse.application.port.out.RequisitionRepoPort;
 import com.wms.warehouse.application.port.out.RequisitionStatusRepoPort;
 import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.requisitionstatus.RequisitionStatusCreateRequest;
 import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.requisitionstatus.RequisitionStatusResponse;
 import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.requisitionstatus.RequisitionStatusUpdateRequest;
+import com.wms.warehouse.infrastructure.adapter.outbound.persistence.requisition.entity.RequisitionEntity;
 import com.wms.warehouse.infrastructure.adapter.outbound.persistence.requisitionstatus.entity.RequisitionStatusEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class RequisitionStatusService implements RequisitionStatusUseCase {
 
     private final RequisitionStatusRepoPort repoPort;
+    private final RequisitionRepoPort requisitionRepoPort;
 
     @Override
     @Transactional
@@ -26,13 +30,16 @@ public class RequisitionStatusService implements RequisitionStatusUseCase {
 
         log.info("Creating RequisitionStatus for Req ID: {}", request.getReqId());
 
+        Integer requisitionId = Math.toIntExact(request.getReqId());
+
+        RequisitionEntity requisition = requisitionRepoPort.findById(requisitionId)
+                .orElseThrow(() -> new IllegalArgumentException("Requisition not found"));
+
         RequisitionStatusEntity entity = new RequisitionStatusEntity();
-        entity.setReqId(request.getReqId());
+        entity.setRequisition(requisition);
         entity.setStatus(request.getStatus());
 
         RequisitionStatusEntity saved = repoPort.save(entity);
-
-        log.info("RequisitionStatus created successfully with ID: {}", saved.getReqStatusId());
 
         return toResponse(saved);
     }
@@ -47,7 +54,12 @@ public class RequisitionStatusService implements RequisitionStatusUseCase {
                 .orElseThrow(() -> new IllegalArgumentException("RequisitionStatus not found"));
 
         if (request.getReqId() != null) {
-            existing.setReqId(request.getReqId());
+            Integer requisitionId = Math.toIntExact(request.getReqId());
+
+            RequisitionEntity requisition = requisitionRepoPort.findById(requisitionId)
+                    .orElseThrow(() -> new IllegalArgumentException("Requisition not found"));
+
+            existing.setRequisition(requisition);
         }
 
         if (request.getStatus() != null) {
@@ -61,8 +73,6 @@ public class RequisitionStatusService implements RequisitionStatusUseCase {
     @Transactional(readOnly = true)
     public RequisitionStatusResponse getById(Long reqStatusId) {
 
-        log.info("Fetching RequisitionStatus with ID: {}", reqStatusId);
-
         RequisitionStatusEntity entity = repoPort.findById(reqStatusId)
                 .orElseThrow(() -> new IllegalArgumentException("RequisitionStatus not found"));
 
@@ -72,10 +82,6 @@ public class RequisitionStatusService implements RequisitionStatusUseCase {
     @Override
     @Transactional(readOnly = true)
     public Page<RequisitionStatusResponse> getAll(Pageable pageable, String searchTerm) {
-
-        log.info("Fetching RequisitionStatus page: {}, size: {}",
-                pageable.getPageNumber(),
-                pageable.getPageSize());
 
         Page<RequisitionStatusEntity> page =
                 (searchTerm == null || searchTerm.isBlank())
@@ -89,13 +95,9 @@ public class RequisitionStatusService implements RequisitionStatusUseCase {
     @Transactional
     public void softDelete(Long reqStatusId) {
 
-        log.info("Deleting RequisitionStatus with ID: {}", reqStatusId);
-
         if (repoPort.findById(reqStatusId).isEmpty()) {
             throw new IllegalArgumentException("RequisitionStatus not found");
         }
-
-        log.info("RequisitionStatus deleted successfully with ID: {}", reqStatusId);
 
         repoPort.deleteById(reqStatusId);
     }
@@ -104,9 +106,8 @@ public class RequisitionStatusService implements RequisitionStatusUseCase {
 
         RequisitionStatusResponse response = new RequisitionStatusResponse();
         response.setReqStatusId(entity.getReqStatusId());
-        response.setReqId(entity.getReqId());
+        response.setReqId(entity.getRequisition().getReqId());
         response.setStatus(entity.getStatus());
         return response;
     }
 }
-

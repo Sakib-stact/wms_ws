@@ -8,6 +8,6 @@ import lombok.Setter;
 public class RequisitionStatusResponse {
 
     private Long reqStatusId;
-    private Integer reqId;
+    private Long reqId;
     private Integer status;
 }
