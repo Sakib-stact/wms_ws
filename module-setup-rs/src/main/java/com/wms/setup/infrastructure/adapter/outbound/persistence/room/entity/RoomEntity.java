@@ -1,6 +1,7 @@
 package com.wms.setup.infrastructure.adapter.outbound.persistence.room.entity;
 
 import com.wms.setup.infrastructure.adapter.outbound.persistence.AuditableJpaEntity;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.floor.entity.FloorEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,12 +12,10 @@ import org.hibernate.annotations.SQLRestriction;
 @Entity
 @Table(
         name = "setup_room",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_setup_room_code", columnNames = "room_code")
-        },
         indexes = {
-                @Index(name = "idx_setup_room_id", columnList = "room_id"),
                 @Index(name = "idx_setup_room_code", columnList = "room_code"),
+                @Index(name = "idx_setup_room_name", columnList = "room_name"),
+                @Index(name = "idx_setup_room_floor_id", columnList = "floor_id"),
                 @Index(name = "idx_setup_room_active", columnList = "is_active")
         }
 )
@@ -28,31 +27,34 @@ import org.hibernate.annotations.SQLRestriction;
 public class RoomEntity extends AuditableJpaEntity {
 
     @Id
-    @Column(name = "room_id", nullable = false,length = 14)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_ROOM_ID")
-    @SequenceGenerator(name = "SEQ_ROOM_ID", sequenceName = "SEQ_ROOM_SETUP", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "room_id", nullable = false)
     private Long roomId;
 
-    @Column(name = "room_code", length = 10)
+    @Column(name = "room_code", nullable = false, unique = true, length = 10)
     private String roomCode;
 
-    @Column(name = "floor_id")
-    private Long floorId;
-
-    @Column(name = "room_name", length = 150)
+    @Column(name = "room_name", nullable = false, length = 150)
     private String roomName;
 
     @Column(name = "room_length_in_meter")
-    private Double roomLengthInMeter;
+    private Double roomLength;
 
     @Column(name = "room_width_in_meter")
-    private Double roomWidthInMeter;
+    private Double roomWidth;
 
     @Column(name = "room_height_in_meter")
-    private Double roomHeightInMeter;
+    private Double roomHeight;
 
     @Column(name = "usable_area_in_sqm")
-    private Double usableAreaInSqm;
+    private Double usableArea;
+
+    @Column(name = "number_of_zones")
+    private Integer numberOfZones;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "floor_id", nullable = false)
+    private FloorEntity floor;
 
 
 }

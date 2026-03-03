@@ -9,7 +9,6 @@ import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomUpdateRequ
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
@@ -20,33 +19,32 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-@Tag(name = "Room Setup", description = "Room Setup management APIs")
+@Tag(name = "Room", description = "Room management APIs")
 @RestController
 @RequestMapping("/api/v1/rooms")
-@RequiredArgsConstructor
 @Slf4j
 public class RoomController {
 
     private final RoomUseCase roomUseCase;
 
-    // ================= CREATE =================
-    @Operation(summary = "Create new room", description = "Create a new room")
+    public RoomController(RoomUseCase roomUseCase) {
+        this.roomUseCase = roomUseCase;
+    }
+
+    @Operation(summary = "Create new room", description = "Create a new room under a floor")
     @PostMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<RoomResponse>> create(@Valid @RequestBody RoomCreateRequest request) {
-
         try {
-            log.info("Creating new company with name: {}", request.getRoomName());
+            log.info("Creating new room for floor ID: {}", request.floorId());
 
             RoomResponse response = roomUseCase.create(request);
             return new ResponseEntity<>(
                     ResponseHandler.success("Room created successfully", response),
                     HttpStatus.CREATED
             );
-
         } catch (RuntimeException ex) {
             log.error("Room creation failed: {}", ex.getMessage());
-
             return new ResponseEntity<>(
                     ResponseHandler.error("Room creation failed", 409, ex),
                     HttpStatus.CONFLICT
@@ -54,25 +52,22 @@ public class RoomController {
         }
     }
 
-    // ================= UPDATE =================
-    @Operation(summary = "Update Room", description = "Update existing Room")
+    @Operation(summary = "Update room", description = "Partially update an existing room")
     @PatchMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<RoomResponse>> update(
             @PathVariable Long id,
             @Valid @RequestBody RoomUpdateRequest request) {
-
         try {
-            log.info("Partially updating Room with ID: {}", id);
+            log.info("Updating room with ID: {}", id);
 
-            RoomResponse response = roomUseCase.update(id,request);
+            RoomResponse response = roomUseCase.update(id, request);
             return new ResponseEntity<>(
-                    ResponseHandler.success("Room updated successfully", response),HttpStatus.OK
+                    ResponseHandler.success("Room updated successfully", response),
+                    HttpStatus.OK
             );
-
         } catch (RuntimeException ex) {
-            log.error("Room patch update failed: {}", ex.getMessage());
-
+            log.error("Room update failed: {}", ex.getMessage());
             return new ResponseEntity<>(
                     ResponseHandler.error("Room update failed", 409, ex),
                     HttpStatus.CONFLICT
@@ -80,22 +75,19 @@ public class RoomController {
         }
     }
 
-    // ================= GET BY ID =================
-    @Operation(summary = "Get Room by ID", description = "Fetch Room details by ID")
+    @Operation(summary = "Get room by ID", description = "Retrieve a room by its ID")
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<RoomResponse>> getById(@PathVariable Long id) {
-
         try {
-            log.info("Fetching Room with ID: {}", id);
+            log.info("Fetching room with ID: {}", id);
 
             RoomResponse response = roomUseCase.getById(id);
             return ResponseEntity.ok(
                     ResponseHandler.success("Room fetched successfully", response)
             );
-
         } catch (RuntimeException ex) {
-            log.error("Fetching Room failed: {}", ex.getMessage());
-
+            log.error("Fetching room failed: {}", ex.getMessage());
             return new ResponseEntity<>(
                     ResponseHandler.error("Room not found", 404, ex),
                     HttpStatus.NOT_FOUND
@@ -103,51 +95,46 @@ public class RoomController {
         }
     }
 
-    // ================= GET ALL =================
-    @Operation(summary = "Get all rooms", description = "Fetch all rooms with pagination")
+    @Operation(summary = "Get all rooms", description = "Retrieve all rooms with pagination")
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<RoomResponse>>> getAll(@ParameterObject @PageableDefault(size = 20) Pageable pageable) {
-
-        log.info("Fetching all rooms");
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
+    public ResponseEntity<ApiResponse<Page<RoomResponse>>> getAll(
+            @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
+        log.info("Fetching all rooms - page: {}, size: {}", pageable.getPageNumber(), pageable.getPageSize());
 
         Page<RoomResponse> response = roomUseCase.getAll(pageable);
         return ResponseEntity.ok(
-                ResponseHandler.success("rooms fetched successfully", response)
+                ResponseHandler.success("Rooms fetched successfully", response)
         );
     }
 
-    // ================= SEARCH =================
-    @Operation(summary = "Search rooms", description = "Search rooms by keyword")
-    @GetMapping("/search")
-    public ResponseEntity<ApiResponse<Page<RoomResponse>>> search(
-            @RequestParam String searchTerm,
+    @Operation(summary = "Get rooms by floor", description = "Retrieve all rooms under a specific floor")
+    @GetMapping("/floor/{floorId}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
+    public ResponseEntity<ApiResponse<Page<RoomResponse>>> getAllByFloor(
+            @PathVariable Long floorId,
             @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
+        log.info("Fetching rooms for floor ID: {}", floorId);
 
-        log.info("Searching rooms with keyword: {}", searchTerm);
-
-        Page<RoomResponse> response = roomUseCase.search(searchTerm, pageable);
+        Page<RoomResponse> response = roomUseCase.getAllByFloor(floorId, pageable);
         return ResponseEntity.ok(
-                ResponseHandler.success("Search completed successfully", response)
+                ResponseHandler.success("Rooms fetched successfully", response)
         );
     }
 
-    // ================= SOFT DELETE =================
-    @Operation(summary = "Soft delete room", description = "Soft delete room by ID")
+    @Operation(summary = "Delete room", description = "Delete a room by its ID")
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
-
         try {
-            log.info("Soft deleting room with ID: {}", id);
+            log.info("Deleting room with ID: {}", id);
 
             roomUseCase.softDelete(id);
             return ResponseEntity.ok(
                     ResponseHandler.success("Room deleted successfully", null)
             );
-
         } catch (RuntimeException ex) {
             log.error("Room deletion failed: {}", ex.getMessage());
-
             return new ResponseEntity<>(
                     ResponseHandler.error("Room deletion failed", 409, ex),
                     HttpStatus.CONFLICT
