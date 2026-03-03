@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+
+  gateway:
+    build: ./module-gateway-gs
+    container_name: gateway
+    ports:
+      - "8880:8880"
+    depends_on:
+      - setup
+      - user
+      - auth
+    networks:
+      - wms-network
+
+  setup:
+    build: ./module-setup-rs
+    container_name: setup
+    ports:
+      - "8885:8885"
+    networks:
+      - wms-network
+
+  user:
+    build: ./module-user-rs
+    container_name: user
+    ports:
+      - "8882:8882"
+    networks:
+      - wms-network
+
+  auth:
+    build: ./module-auth-as
+    container_name: auth
+    ports:
+      - "8881:8881"
+    networks:
+      - wms-network
+
+  warehouse:
+    build: ./module-warehouse-rs
+    container_name: warehouse
+    ports:
+      - "8886:8886"
+    networks:
+      - wms-network
+
+  report:
+    build: ./module-report-rs
+    container_name: report
+    ports:
+      - "8887:8887"
+    networks:
+      - wms-network
+
+  notification:
+    build: ./module-notification-rs
+    container_name: notification
+    ports:
+      - "8884:8884"
+    networks:
+      - wms-network
+
+  audit:
+    build: ./module-audit-rs
+    container_name: audit
+    ports:
+      - "8883:8883"
+    networks:
+      - wms-network
+
+networks:
+  wms-network:
+    driver: bridge
