@@ -11,17 +11,18 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface RoomMapper {
 
-    // Create mapping (Request → Entity)
-    @Mapping(target = "roomId", ignore = true)      // auto-generated
-    @Mapping(target = "isActive", constant = "1")   // default value
+    @Mapping(target = "roomId", ignore = true)
+    @Mapping(target = "roomCode", ignore = true)
+    @Mapping(target = "floor", ignore = true)
     RoomEntity toEntity(RoomCreateRequest request);
 
-    // Entity → Response
+    @Mapping(target = "floorId", source = "floor.floorId")
+    @Mapping(target = "floorCode", source = "floor.floorCode")
+    @Mapping(target = "floorName", source = "floor.floorName")
     RoomResponse toResponse(RoomEntity entity);
 
-    // Update existing entity
     @Mapping(target = "roomId", ignore = true)
+    @Mapping(target = "roomCode", ignore = true)
+    @Mapping(target = "floor", ignore = true)
     void updateEntity(RoomUpdateRequest request, @MappingTarget RoomEntity entity);
-
 }
-

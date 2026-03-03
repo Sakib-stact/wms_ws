@@ -1,24 +1,19 @@
 package com.wms.setup.infrastructure.adapter.inbound.rest.dto.room;
 
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
-@Getter
-@Setter
-public class RoomCreateRequest {
+public record RoomCreateRequest(
 
-    private String roomCode;
+        @NotNull(message = "Floor ID is required")
+        Long floorId,
 
-    private Long floorId;
-
-    private String roomName;
-
-    private Double roomLengthInMeter;
-
-    private Double roomWidthInMeter;
-
-    private Double roomHeightInMeter;
-
-    private Double usableAreaInSqm;
-
-}
+        @Size(max = 150, message = "Room name must not exceed 150 characters")
+        String roomName,
+        Double roomLength,
+        Double roomWidth,
+        Double roomHeight,
+        Double usableArea,
+        Integer numberOfZones,
+        int isActive
+) {}

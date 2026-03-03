@@ -25,9 +25,6 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "setup_app",
-uniqueConstraints = {
-                @UniqueConstraint(name = "uk_app_code", columnNames = "app_code")
-        },
         indexes = {
                 @Index(name = "idx_app_id", columnList = "app_id"),
                 @Index(name = "idx_app_code", columnList = "app_code")
@@ -42,7 +39,7 @@ public class AppEntity {
     @Column(name = "app_id", nullable = false)
     private Long appId;
 
-    @Column(name = "app_code", length = 10, nullable = false)
+    @Column(name = "app_code", length = 10, nullable = false, unique = true)
     private String appCode;
 
     @Column(name = "app_label", length = 150)

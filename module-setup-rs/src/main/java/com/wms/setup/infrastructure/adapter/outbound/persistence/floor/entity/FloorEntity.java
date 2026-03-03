@@ -4,13 +4,25 @@ import com.wms.setup.infrastructure.adapter.outbound.persistence.AuditableJpaEnt
 import com.wms.setup.infrastructure.adapter.outbound.persistence.building.entity.BuildingEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 
 @Entity
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "setup_floor")
+@Table(name = "setup_floor",
+indexes = {
+        @Index(name = "idx_setup_floor_code", columnList = "floor_code"),
+        @Index(name = "idx_setup_floor_name", columnList = "floor_name"),
+        @Index(name = "idx_setup_floor_active", columnList = "is_active"),
+        @Index(name = "idx_setup_floor_building_id", columnList = "building_id")
+})
+@SQLDelete(sql = "UPDATE setup_room SET is_active = 0 WHERE room_id = ?")
+@SQLRestriction("is_active = 1")
+
+
 public class FloorEntity extends AuditableJpaEntity {
 
     @Id

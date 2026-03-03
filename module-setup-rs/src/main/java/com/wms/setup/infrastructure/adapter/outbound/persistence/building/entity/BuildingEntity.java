@@ -6,13 +6,22 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 
 @Entity
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "setup_building")
+@Table(name = "setup_building",
+        indexes = {
+                @Index(name = "idx_setup_building_name", columnList = "building_name"),
+                @Index(name = "idx_setup_building_code", columnList = "building_code")
+        })
+@SQLDelete(sql = "UPDATE setup_room SET is_active = 0 WHERE room_id = ?")
+@SQLRestriction("is_active = 1")
+
 public class BuildingEntity extends AuditableJpaEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
