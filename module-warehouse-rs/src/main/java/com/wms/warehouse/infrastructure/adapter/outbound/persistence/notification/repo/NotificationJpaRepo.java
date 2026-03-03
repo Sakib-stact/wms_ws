@@ -12,9 +12,9 @@ import org.springframework.stereotype.Repository;
 public interface NotificationJpaRepo extends JpaRepository<NotificationEntity, Long> {
 
     @Query("""
-        SELECT n FROM NotificationEntity n
-        WHERE CAST(n.reqId as string) LIKE CONCAT('%', :searchTerm, '%')
-        OR n.orderNo LIKE LOWER(CONCAT('%', :searchTerm, '%'))
-    """)
+    SELECT n FROM NotificationEntity n
+    WHERE (:searchTerm IS NULL
+           OR LOWER(n.orderNo) LIKE LOWER(CONCAT('%', :searchTerm, '%')))
+""")
     Page<NotificationEntity> search(@Param("searchTerm") String searchTerm, Pageable pageable);
 }

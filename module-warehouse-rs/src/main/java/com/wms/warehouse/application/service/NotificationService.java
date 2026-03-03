@@ -2,8 +2,10 @@ package com.wms.warehouse.application.service;
 
 import com.wms.warehouse.application.port.in.NotificationUseCase;
 import com.wms.warehouse.application.port.out.NotificationRepoPort;
+import com.wms.warehouse.application.port.out.RequisitionRepoPort;
 import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.notification.*;
 import com.wms.warehouse.infrastructure.adapter.outbound.persistence.notification.entity.NotificationEntity;
+import com.wms.warehouse.infrastructure.adapter.outbound.persistence.requisition.entity.RequisitionEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -17,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class NotificationService implements NotificationUseCase {
 
     private final NotificationRepoPort repoPort;
+    private final RequisitionRepoPort requisitionRepo;
 
     @Override
     @Transactional
@@ -24,7 +27,11 @@ public class NotificationService implements NotificationUseCase {
 
         NotificationEntity entity = new NotificationEntity();
 
-        entity.setReqId(request.getReqId());
+        RequisitionEntity requisition = requisitionRepo.findById(
+                Math.toIntExact(request.getReqId())
+        ).orElseThrow(() -> new IllegalArgumentException("Requisition not found"));
+
+        entity.setRequisition(requisition);
         entity.setSupplierId(request.getSupplierId());
         entity.setManufactureId(request.getManufactureId());
         entity.setCountryOriginId(request.getCountryOriginId());
@@ -145,7 +152,7 @@ public class NotificationService implements NotificationUseCase {
         NotificationResponse r = new NotificationResponse();
 
         r.setNotificationId(entity.getNotificationId());
-        r.setReqId(entity.getReqId());
+        r.setReqId(entity.getRequisition().getReqId());
         r.setSupplierId(entity.getSupplierId());
         r.setManufactureId(entity.getManufactureId());
         r.setCountryOriginId(entity.getCountryOriginId());

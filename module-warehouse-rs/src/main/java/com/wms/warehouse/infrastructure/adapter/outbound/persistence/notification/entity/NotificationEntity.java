@@ -30,10 +30,16 @@ public class NotificationEntity extends AuditableJpaEntity {
     @Column(name = "NOTIFICATION_ID", nullable = false)
     private Long notificationId;
 
-    // FK AS IDS (CROSS MODULE SAFE)
+//    @Column(name = "REQ_ID")
+//    private Long reqId;
 
-    @Column(name = "REQ_ID")
-    private Long reqId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "REQ_ID",
+            nullable = false,
+            foreignKey = @ForeignKey(name = "FK_REQ_STATUS_REQ")
+    )
+    private RequisitionEntity requisition;
 
     @Column(name = "SUPPLIER_ID")
     private Long supplierId;
