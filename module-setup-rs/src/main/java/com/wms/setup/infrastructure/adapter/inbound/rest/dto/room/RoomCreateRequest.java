@@ -14,6 +14,5 @@ public record RoomCreateRequest(
         Double roomWidth,
         Double roomHeight,
         Double usableArea,
-        Integer numberOfZones,
-        int isActive
+        Integer numberOfZones
 ) {}

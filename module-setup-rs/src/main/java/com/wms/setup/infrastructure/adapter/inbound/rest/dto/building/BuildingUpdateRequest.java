@@ -10,7 +10,5 @@ public record BuildingUpdateRequest(
         @Size(max = 150, message = "Building name must not exceed 150 characters")
         String buildingName,
 
-        Integer numberOfFloors,
-
-        int isActive
+        Integer numberOfFloors
 ) {}

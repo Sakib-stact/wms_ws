@@ -77,9 +77,6 @@ public class BuildingService implements BuildingUseCase {
         if (request.buildingName() != null) {
             existing.setBuildingName(request.buildingName());
         }
-        if (request.isActive()>-1) {
-            existing.setIsActive(request.isActive());
-        }
 
         BuildingEntity updated = buildingRepoPort.save(existing);
         log.info("Building updated successfully with ID: {}", id);

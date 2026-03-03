@@ -19,7 +19,7 @@ import org.hibernate.annotations.SQLRestriction;
                 @Index(name = "idx_setup_building_name", columnList = "building_name"),
                 @Index(name = "idx_setup_building_code", columnList = "building_code")
         })
-@SQLDelete(sql = "UPDATE setup_room SET is_active = 0 WHERE room_id = ?")
+@SQLDelete(sql = "UPDATE setup_building SET is_active = 0 WHERE building_id = ?")
 @SQLRestriction("is_active = 1")
 
 public class BuildingEntity extends AuditableJpaEntity{

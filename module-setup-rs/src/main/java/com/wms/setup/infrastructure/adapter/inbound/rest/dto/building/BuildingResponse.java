@@ -5,5 +5,5 @@ public record BuildingResponse(
         String buildingCode,
         String buildingName,
         Integer numberOfFloors,
-        int isActive
+        Integer isActive
 ) {}

@@ -19,7 +19,7 @@ indexes = {
         @Index(name = "idx_setup_floor_active", columnList = "is_active"),
         @Index(name = "idx_setup_floor_building_id", columnList = "building_id")
 })
-@SQLDelete(sql = "UPDATE setup_room SET is_active = 0 WHERE room_id = ?")
+@SQLDelete(sql = "UPDATE setup_floor SET is_active = 0 WHERE floor_id = ?")
 @SQLRestriction("is_active = 1")
 
 

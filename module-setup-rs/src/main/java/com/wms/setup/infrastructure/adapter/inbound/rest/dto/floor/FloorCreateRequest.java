@@ -16,9 +16,6 @@ public record FloorCreateRequest(
 
         @Min(value = 0, message = "Number of rooms must be 0 or more")
         Integer numberOfRooms,
-
-        int isActive,
-
         @NotNull(message = "Building ID is required")
         Long buildingId
 ) {}

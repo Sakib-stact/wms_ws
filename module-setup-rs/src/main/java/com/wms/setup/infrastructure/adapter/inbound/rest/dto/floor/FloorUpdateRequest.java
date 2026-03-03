@@ -14,7 +14,5 @@ public record FloorUpdateRequest(
         Double floorArea,
 
         @Min(value = 0, message = "Number of rooms must be 0 or more")
-        Integer numberOfRooms,
-
-        Integer isActive
+        Integer numberOfRooms
 ) {}

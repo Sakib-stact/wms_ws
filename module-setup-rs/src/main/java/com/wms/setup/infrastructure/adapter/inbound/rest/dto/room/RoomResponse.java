@@ -11,5 +11,5 @@ public record RoomResponse(
         Long floorId,
         String floorCode,
         String floorName,
-        int isActive
+        Integer isActive
 ) {}

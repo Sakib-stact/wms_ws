@@ -29,7 +29,7 @@ import java.time.Instant;
                 @Index(name = "idx_app_id", columnList = "app_id"),
                 @Index(name = "idx_app_code", columnList = "app_code")
         })
-@SQLDelete(sql = "UPDATE company SET is_active = 0 WHERE company_id = ?")
+@SQLDelete(sql = "UPDATE setup_app SET is_active = 0 WHERE app_id = ?")
 @SQLRestriction("is_active = 1")
 @EntityListeners({AuditingEntityListener.class, CompanyIdEntityListener.class, DepartmentEntityListener.class})
 public class AppEntity {
