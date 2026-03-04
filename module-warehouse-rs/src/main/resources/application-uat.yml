@@ -1,5 +1,9 @@
 base:
-  url: http://192.168.100.73
+  url: http://202.51.176.30
+
+gateway:
+  url: ${base.url}:8880
+
 server:
   port: 8886
 
@@ -14,3 +18,7 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: ${base.url}:8881/auth-ws
+
+file:
+  upload-dir: /app/uploads
+  base-url: ${base.url}:8880/warehouse-ws
