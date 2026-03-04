@@ -74,10 +74,10 @@ public class SecurityConfig {
                 .tokenEndpoint(tokenEndpoint -> tokenEndpoint
                         .accessTokenRequestConverter(new CustomCodeGrantAuthenticationConverter())
                         .authenticationProvider(new CustomCodeGrantAuthenticationProvider(
-                                oAuth2AuthorizationService(),
-                                tokenGenerator(),
-                                userDetailsService(),
-                                passwordEncoder()
+                                        oAuth2AuthorizationService(),
+                                        tokenGenerator(),
+                                        userDetailsService(),
+                                        passwordEncoder()
                                 )
                         )
                 );
@@ -87,13 +87,32 @@ public class SecurityConfig {
         return http.build();
     }
 
+//    @Bean
+//    @Order(2)
+//    SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
+//        http.authorizeHttpRequests(authorize ->  authorize.anyRequest().authenticated())
+//                .formLogin(AbstractHttpConfigurer::disable)
+//                .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(new EntryPointExceptionHandler()));
+//        //   .formLogin(Customizer.withDefaults());
+//
+//        return http.build();
+//    }
+
     @Bean
     @Order(2)
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(authorize ->  authorize.anyRequest().authenticated())
+
+        http
+                .securityMatcher("/**")   // ensure this chain handles everything else
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/actuator/health").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
-                .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(new EntryPointExceptionHandler()));
-             //   .formLogin(Customizer.withDefaults());
+                .exceptionHandling(exceptions ->
+                        exceptions.authenticationEntryPoint(new EntryPointExceptionHandler())
+                );
 
         return http.build();
     }
@@ -190,6 +209,7 @@ public class SecurityConfig {
                 context.getClaims().claim("companyId", user.getCompanyId());
                 context.getClaims().claim("departmentId", user.getDepartmentId());
                 context.getClaims().claim("roleAccess", user.getRoleAppAccess());
+//                context.getClaims().claim("appId", user.getAppId());
             }
             if (OAuth2TokenType.ACCESS_TOKEN.equals(context.getTokenType())) {
                 Set<String> authorities = principal.getAuthorities().stream().map(GrantedAuthority::getAuthority)

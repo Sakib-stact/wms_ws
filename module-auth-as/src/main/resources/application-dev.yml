@@ -1,3 +1,5 @@
+server:
+  port: 8881
 base:
   url: http://localhost
 spring:
@@ -10,4 +12,13 @@ spring:
     oauth2:
       authorization-server:
         issuer-uri: ${base.url}:8881/auth-ws
-
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+  security:
+    enabled: false

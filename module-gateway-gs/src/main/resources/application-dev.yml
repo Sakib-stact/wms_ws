@@ -70,3 +70,4 @@ springdoc:
         name: Report Service
       - url: /warehouse-ws/v3/api-docs
         name: Warehouse Service
+

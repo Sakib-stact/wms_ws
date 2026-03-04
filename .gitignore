@@ -38,3 +38,6 @@ out/
 
 # Ignore dev configs
 #**/application-dev.yml
+
+.env
+docker/wms-images-*.tar
