@@ -54,7 +54,7 @@ public class UserController {
 
     @Operation(summary = "Create a new user", description = "Create a new user (Admin only)")
     @PostMapping
-//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<ApiResponse<UserResponse>> create(@Valid @RequestBody UserRegistrationRequest request) {
         try {
             log.info("Creating new user: {}", request.getUserName());
@@ -74,7 +74,7 @@ public class UserController {
 
     @Operation(summary = "Update user", description = "Update user details")
     @PatchMapping("/{id}")
-//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> update(
             @PathVariable Long id,
             @Valid @RequestBody UserUpdateRequest request) {
@@ -108,7 +108,7 @@ public class UserController {
 
     @Operation(summary = "Get user by username")
     @GetMapping("/by-username/{username}")
-//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> getByUserName(@PathVariable String username) {
         log.info("Fetching user with username: {}", username);
         UserEntity user = userUseCase.getByUserName(username);
@@ -132,7 +132,7 @@ public class UserController {
 
     @Operation(summary = "Get user by code")
     @GetMapping("/by-code/{code}")
-//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> getByUserCode(@PathVariable String code) {
         log.info("Fetching user with code: {}", code);
         UserEntity user = userUseCase.getByUserCode(code);
@@ -144,7 +144,7 @@ public class UserController {
 
     @Operation(summary = "List all users")
     @GetMapping
-//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> list(@ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         log.info("Fetching all users with pagination");
         Page<UserResponse> page = userUseCase.list(pageable).map(UserMapper::toResponse);
@@ -163,7 +163,7 @@ public class UserController {
 
     @Operation(summary = "Search users")
     @GetMapping("/search")
-//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_USER')")
     public ResponseEntity<ApiResponse<UserResponse>> search(
             @RequestParam(name = "q", required = false) String searchTerm,
             @PageableDefault(size = 20) Pageable pageable) {
@@ -184,7 +184,7 @@ public class UserController {
 
     @Operation(summary = "Delete user")
     @DeleteMapping("/{id}")
-//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<ApiResponse<UserResponse>> delete(@PathVariable Long id) {
         log.info("Deleting user with ID: {}", id);
         userUseCase.softDelete(id);
@@ -196,7 +196,7 @@ public class UserController {
 
     @Operation(summary = "Change user status")
     @PatchMapping("/{id}/status")
-//    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<ApiResponse<UserResponse>> changeStatus(
             @PathVariable Long id,
             @RequestParam UserStatus status) {

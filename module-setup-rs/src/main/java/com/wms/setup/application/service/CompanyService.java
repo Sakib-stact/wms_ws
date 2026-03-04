@@ -45,7 +45,7 @@ public class CompanyService implements CompanyUseCase {
 
 
     @Override
-    public CompanyResponse update(Long companyId,CompanyUpdateRequest request) {
+    public CompanyResponse update(Long companyId, CompanyUpdateRequest request) {
         log.info("Updating company with ID: {}", companyId);
 
         CompanyEntity entity = repo.findById(companyId)
