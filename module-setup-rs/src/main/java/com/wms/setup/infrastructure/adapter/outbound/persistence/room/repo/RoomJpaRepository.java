@@ -5,16 +5,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public interface RoomJpaRepository extends JpaRepository<RoomEntity, Long> {
 
-    boolean existsByRoomName(String roomName);
-
     boolean existsByRoomCode(String roomCode);
-
-    @Query(value = "SELECT r FROM RoomEntity r WHERE LOWER(r.roomName) LIKE LOWER(CONCAT('%', :searchTerm, '%'))" +
-            "or LOWER(r.roomCode) LIKE LOWER(CONCAT('%',:searchTerm,'%') )")
-    Page<RoomEntity> search(String searchTerm, Pageable pageable);
-
-
+    Page<RoomEntity> findAllByFloor_FloorId(Long floorId, Pageable pageable);
+    RoomEntity findByFloor_FloorIdAndRoomName(Long floorId, String roomName);
+    long countByFloor_FloorId(Long floorId);
 }

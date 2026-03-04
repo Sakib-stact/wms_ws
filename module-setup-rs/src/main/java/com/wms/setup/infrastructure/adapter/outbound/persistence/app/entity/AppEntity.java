@@ -25,14 +25,11 @@ import java.time.Instant;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "setup_app",
-uniqueConstraints = {
-                @UniqueConstraint(name = "uk_app_code", columnNames = "app_code")
-        },
         indexes = {
                 @Index(name = "idx_app_id", columnList = "app_id"),
                 @Index(name = "idx_app_code", columnList = "app_code")
         })
-@SQLDelete(sql = "UPDATE company SET is_active = 0 WHERE company_id = ?")
+@SQLDelete(sql = "UPDATE setup_app SET is_active = 0 WHERE app_id = ?")
 @SQLRestriction("is_active = 1")
 @EntityListeners({AuditingEntityListener.class, CompanyIdEntityListener.class, DepartmentEntityListener.class})
 public class AppEntity {
@@ -42,7 +39,7 @@ public class AppEntity {
     @Column(name = "app_id", nullable = false)
     private Long appId;
 
-    @Column(name = "app_code", length = 10, nullable = false)
+    @Column(name = "app_code", length = 10, nullable = false, unique = true)
     private String appCode;
 
     @Column(name = "app_label", length = 150)

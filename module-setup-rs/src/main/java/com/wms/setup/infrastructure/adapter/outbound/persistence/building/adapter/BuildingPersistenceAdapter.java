@@ -25,7 +25,7 @@ public class BuildingPersistenceAdapter implements BuildingRepoPort {
     @Override
     public BuildingEntity save(BuildingEntity building) {
          BuildingEntity saved = buildingJpaRepo.save(building);
-        return saved;
+         return saved;
     }
 
     @Override
