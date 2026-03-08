@@ -8,8 +8,10 @@ import lombok.Setter;
 public class ZoneResponse {
 
     private Long zoneId;
-    private Long roomId;
     private String zoneName;
     private String zoneCode;
+    private Long roomId;
+    private String roomCode;
+    private String roomName;
     private Integer isActive;
 }

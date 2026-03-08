@@ -9,13 +9,10 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface ZoneJpaRepository extends JpaRepository<ZoneEntity,Long> {
 
-    ZoneEntity findByZoneCode(String zoneCode);
-
     boolean existsByZoneCode(String zoneCode);
 
     Page<ZoneEntity> findAllByRoom_RoomId(Long roomId, Pageable pageable);
 
     ZoneEntity findByRoom_RoomIdAndZoneName(Long roomId, String zoneName);
-
 
 }
