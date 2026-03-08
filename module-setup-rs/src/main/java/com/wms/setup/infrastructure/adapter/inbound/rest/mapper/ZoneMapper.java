@@ -17,6 +17,7 @@ public interface ZoneMapper {
     ZoneEntity toEntity(ZoneCreateRequest request);
 
     @Mapping(target = "roomId", source = "room.roomId")
+    @Mapping(target = "roomCode", source = "room.roomCode")
     ZoneResponse toResponse(ZoneEntity entity);
 
     @Mapping(target = "zoneId", ignore = true)

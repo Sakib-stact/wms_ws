@@ -2,11 +2,13 @@ package com.wms.setup.application.service;
 
 import com.wms.commons.exception.NotFoundException;
 import com.wms.setup.application.port.in.ZoneUseCase;
+import com.wms.setup.application.port.out.RowRepoPort;
 import com.wms.setup.application.port.out.ZoneRepoPort;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneCreateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneUpdateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.ZoneMapper;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.row.entity.RowEntity;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.zone.entity.ZoneEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -15,6 +17,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.stream.IntStream;
+
 @Slf4j
 @RequiredArgsConstructor
 @Service
@@ -22,6 +27,7 @@ public class ZoneService implements ZoneUseCase {
 
     private final ZoneRepoPort zoneRepoPort;
     private final ZoneMapper zoneMapper;
+    private final RowRepoPort rowRepoPort;
 
     @Override
     @Transactional
@@ -38,22 +44,22 @@ public class ZoneService implements ZoneUseCase {
         ZoneEntity saved = zoneRepoPort.save(existingZone);
 
         // Auto-generate row shells
-//        if (request.getNumberOfRows() != null && request.getNumberOfRows() > 0) {
-//
-//            // Zone are implemented letter.
-//            List<RowEntity> rows = IntStream.rangeClosed(1, request.getNumberOfRows()\)
-//                    .mapToObj(i -> {
-//                        RowEntity row = new RowEntity();
-//                        row.setRowCode(saved.getRoomCode() + "-RW" + i);
-//                        row.setRowName("Zone-" + i);
-//                        row.setZone(saved);
-//                        return row;
-//                    })
-//                    .toList();
-//
-//            rowRepoPort.saveAll(rows);
-//            log.info("Auto-generated {} zones for room ID: {}", rows.size(), saved.getZoneId());
-//        }
+        if (request.getNumberOfRows() != null && request.getNumberOfRows() > 0) {
+
+            // Row are implemented letter.
+            List<RowEntity> rows = IntStream.rangeClosed(1, request.getNumberOfRows())
+                    .mapToObj(i -> {
+                        RowEntity row = new RowEntity();
+                        row.setRowCode(saved.getZoneCode() + "-RW" + i);
+                        row.setRowName("Row-" + i);
+                        row.setZone(saved);
+                        return row;
+                    })
+                    .toList();
+
+            rowRepoPort.saveAll(rows);
+            log.info("Auto-generated {} rows for zone ID: {}", rows.size(), saved.getZoneId());
+        }
 
         log.info("Zone created with ID: {} and code: {}", saved.getZoneId(), saved.getZoneCode());
         return zoneMapper.toResponse(saved);
