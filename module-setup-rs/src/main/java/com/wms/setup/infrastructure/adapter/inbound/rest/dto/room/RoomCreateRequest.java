@@ -8,6 +8,9 @@ public record RoomCreateRequest(
         @NotNull(message = "Floor ID is required")
         Long floorId,
 
+        @NotNull(message = "Building ID is required")
+        Long buildingId,
+
         @Size(max = 150, message = "Room name must not exceed 150 characters")
         String roomName,
         Double roomLength,

@@ -2,6 +2,7 @@ package com.wms.setup.infrastructure.adapter.inbound.rest.dto.rawmaterial;
 
 import lombok.Getter;
 import lombok.Setter;
+import java.time.Instant;
 
 @Getter
 @Setter
@@ -18,4 +19,9 @@ public class RawMaterialResponse {
     private String periodIdentifier;
     private Double lowStockAlertQty;
     private String packSize;
+
+    // audit fields from AuditableJpaEntity
+    private Integer isActive;
+    private Long entryBy;
+    private Instant createdAt;
 }

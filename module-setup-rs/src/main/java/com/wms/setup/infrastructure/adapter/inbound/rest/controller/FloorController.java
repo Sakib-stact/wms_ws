@@ -7,6 +7,8 @@ import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorCreateRe
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorUpdateRequest;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -80,7 +82,15 @@ public class FloorController {
     @Operation(summary = "Get floor by ID", description = "Retrieve a floor by its ID")
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<FloorResponse>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<FloorResponse>> getById(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
+            @PathVariable Long id) {
         try {
             log.info("Fetching floor with ID: {}", id);
 
@@ -102,6 +112,13 @@ public class FloorController {
     @GetMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<Page<FloorResponse>>> getAll(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
             @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         log.info("Fetching all floors with page: {}, size: {}", pageable.getPageNumber(), pageable.getPageSize());
 
