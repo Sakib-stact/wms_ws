@@ -157,6 +157,11 @@ public class RawMaterialService implements RawMaterialUseCase {
         response.setLowStockAlertQty(entity.getLowStockAlertQty());
         response.setPackSize(entity.getPackSize());
 
+        // audit fields
+        response.setIsActive(entity.getIsActive());
+        response.setEntryBy(entity.getEntryBy());
+        response.setCreatedAt(entity.getCreatedAt());
+
         return response;
     }
 }

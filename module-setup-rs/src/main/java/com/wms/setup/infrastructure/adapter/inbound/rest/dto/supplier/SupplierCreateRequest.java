@@ -15,4 +15,9 @@ public class SupplierCreateRequest {
     private String supplierName;
 
     private Integer countryId;
+
+    private String contactPerson;
+    private String contactNumber;
+    private String emailAddress;
+    private String supplierAddress;
 }

@@ -7,6 +7,8 @@ import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneCreateRequ
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneUpdateRequest;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -76,7 +78,15 @@ public class ZoneController {
     @Operation(summary = "Get zone by ID", description = "Retrieve a zone by its ID")
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<ZoneResponse>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<ZoneResponse>> getById(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
+            @PathVariable Long id) {
         try {
             log.info("Fetching zone with ID: {}", id);
 
@@ -97,6 +107,13 @@ public class ZoneController {
     @GetMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<Page<ZoneResponse>>> getAll(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
             @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         log.info("Fetching all zones - page: {}, size: {}", pageable.getPageNumber(), pageable.getPageSize());
 

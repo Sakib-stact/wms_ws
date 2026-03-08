@@ -41,6 +41,11 @@ public class ManufactureService implements ManufactureUseCase {
         manufacture.setMfName(request.getMfName());
         manufacture.setCountry(country);
 
+        manufacture.setContactPerson(request.getContactPerson());
+        manufacture.setContactNumber(request.getContactNumber());
+        manufacture.setEmailAddress(request.getEmailAddress());
+        manufacture.setManufacturerAddress(request.getManufacturerAddress());
+
         ManufactureEntity saved = manufactureRepoPort.save(manufacture);
 
         log.info("Manufacture created successfully with ID: {}", saved.getMfId());
@@ -70,6 +75,18 @@ public class ManufactureService implements ManufactureUseCase {
                     .orElseThrow(() -> new IllegalArgumentException("Country not found"));
             existing.setCountry(country);
         }
+
+        if(request.getContactPerson() != null)
+            existing.setContactPerson(request.getContactPerson());
+
+        if(request.getContactNumber() != null)
+            existing.setContactNumber(request.getContactNumber());
+
+        if(request.getEmailAddress() != null)
+            existing.setEmailAddress(request.getEmailAddress());
+
+        if(request.getManufacturerAddress() != null)
+            existing.setManufacturerAddress(request.getManufacturerAddress());
 
         ManufactureEntity updated = manufactureRepoPort.save(existing);
 
@@ -126,8 +143,18 @@ public class ManufactureService implements ManufactureUseCase {
         response.setMfId(manufacture.getMfId());
         response.setMfCode(manufacture.getMfCode());
         response.setMfName(manufacture.getMfName());
+
+        response.setContactPerson(manufacture.getContactPerson());
+        response.setContactNumber(manufacture.getContactNumber());
+        response.setEmailAddress(manufacture.getEmailAddress());
+        response.setManufacturerAddress(manufacture.getManufacturerAddress());
+
         response.setCountryId(manufacture.getCountry().getCountryId());
         response.setCountryName(manufacture.getCountry().getCountryName());
+
+        response.setEntryBy(manufacture.getEntryBy());
+        response.setCreatedAt(manufacture.getCreatedAt());
+
         return response;
     }
 }

@@ -1,6 +1,7 @@
 package com.wms.setup.infrastructure.adapter.outbound.persistence.room.entity;
 
 import com.wms.setup.infrastructure.adapter.outbound.persistence.AuditableJpaEntity;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.building.entity.BuildingEntity;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.floor.entity.FloorEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -56,5 +57,8 @@ public class RoomEntity extends AuditableJpaEntity {
     @JoinColumn(name = "floor_id", nullable = false)
     private FloorEntity floor;
 
+    @ManyToOne
+    @JoinColumn(name = "building_id")
+    private BuildingEntity building;
 
 }
