@@ -18,4 +18,9 @@ public class ManufactureCreateRequest {
     private String mfName;
 
     private Integer countryId;
+
+    private String contactPerson;
+    private String contactNumber;
+    private String emailAddress;
+    private String manufacturerAddress;
 }

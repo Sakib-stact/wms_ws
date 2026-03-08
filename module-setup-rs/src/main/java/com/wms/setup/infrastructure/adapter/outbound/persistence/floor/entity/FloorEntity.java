@@ -51,7 +51,7 @@ public class FloorEntity extends AuditableJpaEntity {
     @Column(name = "number_of_rooms")
     private Integer numberOfRooms;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "building_id", nullable = false)
     private BuildingEntity building;
 }

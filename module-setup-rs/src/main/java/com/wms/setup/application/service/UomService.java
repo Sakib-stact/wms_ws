@@ -114,6 +114,12 @@ public class UomService implements UomUseCase {
         response.setUomCode(entity.getUomCode());
         response.setUomName(entity.getUomName());
         response.setUomShortCode(entity.getUomShortCode());
+
+        // audit fields
+        response.setIsActive(entity.getIsActive());
+        response.setEntryBy(entity.getEntryBy());
+        response.setCreatedAt(entity.getCreatedAt());
+
         return response;
     }
 }

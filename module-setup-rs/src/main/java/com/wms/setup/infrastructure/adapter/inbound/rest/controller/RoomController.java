@@ -7,6 +7,8 @@ import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomCreateRequ
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomUpdateRequest;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -78,7 +80,15 @@ public class RoomController {
     @Operation(summary = "Get room by ID", description = "Retrieve a room by its ID")
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<RoomResponse>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<RoomResponse>> getById(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
+            @PathVariable Long id) {
         try {
             log.info("Fetching room with ID: {}", id);
 
@@ -99,6 +109,13 @@ public class RoomController {
     @GetMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<Page<RoomResponse>>> getAll(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
             @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         log.info("Fetching all rooms - page: {}, size: {}", pageable.getPageNumber(), pageable.getPageSize());
 

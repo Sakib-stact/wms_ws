@@ -38,9 +38,15 @@ public class SupplierService implements SupplierUseCase {
                 .orElseThrow(() -> new IllegalArgumentException("Country not found"));
 
         SupplierEntity supplier = new SupplierEntity();
+
         supplier.setSupplierCode(request.getSupplierCode());
         supplier.setSupplierName(request.getSupplierName());
         supplier.setCountry(country);
+
+        supplier.setContactPerson(request.getContactPerson());
+        supplier.setContactNumber(request.getContactNumber());
+        supplier.setEmailAddress(request.getEmailAddress());
+        supplier.setSupplierAddress(request.getSupplierAddress());
 
         SupplierEntity saved = supplierRepoPort.save(supplier);
 
@@ -66,6 +72,18 @@ public class SupplierService implements SupplierUseCase {
                     .orElseThrow(() -> new IllegalArgumentException("Country not found"));
             existing.setCountry(country);
         }
+
+        if(request.getContactPerson() != null)
+            existing.setContactPerson(request.getContactPerson());
+
+        if(request.getContactNumber() != null)
+            existing.setContactNumber(request.getContactNumber());
+
+        if(request.getEmailAddress() != null)
+            existing.setEmailAddress(request.getEmailAddress());
+
+        if(request.getSupplierAddress() != null)
+            existing.setSupplierAddress(request.getSupplierAddress());
 
         SupplierEntity updated = supplierRepoPort.save(existing);
 
@@ -119,11 +137,23 @@ public class SupplierService implements SupplierUseCase {
     private SupplierResponse toResponse(SupplierEntity supplier) {
 
         SupplierResponse response = new SupplierResponse();
+
         response.setSupplierId(supplier.getSupplierId());
         response.setSupplierCode(supplier.getSupplierCode());
         response.setSupplierName(supplier.getSupplierName());
+
+        response.setContactPerson(supplier.getContactPerson());
+        response.setContactNumber(supplier.getContactNumber());
+        response.setEmailAddress(supplier.getEmailAddress());
+        response.setSupplierAddress(supplier.getSupplierAddress());
+
         response.setCountryId(supplier.getCountry().getCountryId());
         response.setCountryName(supplier.getCountry().getCountryName());
+
+        // audit fields
+        response.setEntryBy(supplier.getEntryBy());
+        response.setCreatedAt(supplier.getCreatedAt());
+
         return response;
     }
 }
