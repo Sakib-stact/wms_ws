@@ -1,5 +1,6 @@
 package com.wms.audit.infrastucture.kafka;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import tools.jackson.databind.ObjectMapper;
 import com.wms.audit.application.service.ActivityLogService;
 import com.wms.audit.infrastucture.adapter.inbound.rest.dto.ActivityLogRequest;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Component;
 @Component
 @Slf4j
 @RequiredArgsConstructor
+@ConditionalOnProperty(name = "spring.kafka.enabled", havingValue = "true", matchIfMissing = false)
 public class ActivityLogConsumer {
 
     private final ActivityLogService activityLogService;

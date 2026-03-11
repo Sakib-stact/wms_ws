@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Builder
@@ -36,4 +37,6 @@ public class UserResponse {
     private Instant createdAt;
     private Long updatedBy;
     private Instant updatedAt;
+//    private String profileImageUrl;   // full URL built from stored path
+    private List<String> attachmentUrls;
 }

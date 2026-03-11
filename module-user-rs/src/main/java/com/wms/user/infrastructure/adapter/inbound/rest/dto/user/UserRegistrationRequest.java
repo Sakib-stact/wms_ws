@@ -50,6 +50,6 @@ public class UserRegistrationRequest {
 
     private Integer deptId;
 
-    @Size(max = 250, message = "Avatar URL must not exceed 250 characters")
-    private String avatarUrl;
+//    @Size(max = 250, message = "Avatar URL must not exceed 250 characters")
+//    private String avatarUrl;
 }
