@@ -19,6 +19,7 @@ public class User extends BaseEntity {
     private String permanentAddress;
     private String nationality;
     private String gender;
+    private String avatarUrl;
     private String profileImage;
 }
 

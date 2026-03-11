@@ -40,6 +40,7 @@ public class UserAttachmentEntity extends AuditableJpaEntity {
 
     @Column(name = "file_path", length = 200, nullable = false)
     private String filePath;
+
 }
 
 

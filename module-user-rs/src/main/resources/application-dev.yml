@@ -14,7 +14,9 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: ${base.url}:8881/auth-ws
-
+file:
+  upload-dir: D:/Abrar/Abrar/files-of-wms-ws
+  base-url: ${base.url}:8880/user-ws
 #  kafka:
 #    bootstrap-servers: ${base.url}:9092
 
