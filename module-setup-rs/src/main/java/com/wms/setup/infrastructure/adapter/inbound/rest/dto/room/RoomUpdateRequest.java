@@ -1,23 +1,20 @@
 package com.wms.setup.infrastructure.adapter.inbound.rest.dto.room;
 
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
-@Getter
-@Setter
-public class RoomUpdateRequest {
+public record RoomUpdateRequest(
 
-    private String roomCode;
+        @Size(max = 150, message = "Room name must not exceed 150 characters")
+        String roomName,
+        String roomCode,
 
-    private Long floorId;
+        Double roomLength,
+        Double roomWidth,
+        Double roomHeight,
+        Double usableArea,
+        Integer numberOfZones,
 
-    private String roomName;
+        Long buildingId
 
-    private Double roomLengthInMeter;
-
-    private Double roomWidthInMeter;
-
-    private Double roomHeightInMeter;
-
-    private Double usableAreaInSqm;
-}
+) {}

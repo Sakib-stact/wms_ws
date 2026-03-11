@@ -1,26 +1,26 @@
 package com.wms.setup.infrastructure.adapter.inbound.rest.dto.room;
 
-import lombok.Getter;
-import lombok.Setter;
+import java.time.Instant;
 
-@Getter
-@Setter
-public class RoomResponse {
+public record RoomResponse(
+        Long roomId,
+        String roomCode,
+        String roomName,
+        Double roomLength,
+        Double roomWidth,
+        Double roomHeight,
+        Double usableArea,
+        Long floorId,
+        String floorCode,
+        String floorName,
+        Integer isActive,
 
-    private Long roomId;
+        Integer numberOfRooms,
+        Long buildingId,
+        String buildingCode,
+        String buildingName,
+        Integer numberOfFloors,
 
-    private String roomCode;
-
-    private Long floorId;
-
-    private String roomName;
-
-    private Double roomLengthInMeter;
-
-    private Double roomWidthInMeter;
-
-    private Double roomHeightInMeter;
-
-    private Double usableAreaInSqm;
-
-}
+        Long entryBy,
+        Instant createdAt
+) {}

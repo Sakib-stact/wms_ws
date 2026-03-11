@@ -1,17 +1,15 @@
 package com.wms.setup.infrastructure.adapter.inbound.rest.dto.building;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import java.time.Instant;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-public class BuildingResponse {
-    private Long buildingId;
-    private String buildingCode;
-    private String buildingName;
-    private int isActive;
-}
+public record BuildingResponse(
+        Long buildingId,
+        String buildingCode,
+        String buildingName,
+        Integer numberOfFloors,
+        Integer isActive,
+
+        // audit fields from AuditableJpaEntity
+        Long entryBy,
+        Instant createdAt
+) {}

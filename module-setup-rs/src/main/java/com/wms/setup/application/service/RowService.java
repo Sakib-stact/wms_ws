@@ -1,45 +1,61 @@
 package com.wms.setup.application.service;
 
-import com.wms.setup.application.model.Row;
+import com.wms.commons.exception.NotFoundException;
 import com.wms.setup.application.port.in.RowUseCase;
 import com.wms.setup.application.port.out.RowRepoPort;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.row.RowCreateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.row.RowResponse;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.row.RowUpdateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.RowMapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-
+@Service
+@Slf4j
+@RequiredArgsConstructor
 public class RowService implements RowUseCase {
-    private final RowRepoPort repositoryPort;
 
-    public RowService(RowRepoPort repositoryPort) {
-        this.repositoryPort = repositoryPort;
+    private final RowRepoPort repoPort;
+    private final RowMapper rowMapper;
+
+    @Override
+    public RowResponse create(RowCreateRequest request) {
+        return null;
     }
 
     @Override
-    public Row createRow(Row row) {
-        return repositoryPort.save(row);
+    public RowResponse update(Long rowId, RowUpdateRequest request) {
+        return null;
     }
 
     @Override
-    public Row updateRow(Integer rowId, String rowCode, String rowName) {
-        Row row = repositoryPort.findById(rowId)
-                .orElseThrow(() -> new RuntimeException("Row not found"));
-
-        row.update(rowCode, rowName);
-        return repositoryPort.save(row);
+    @Transactional(readOnly = true)
+    public RowResponse getById(Long rowId) {
+        return repoPort.findById(rowId).map(rowMapper::toResponse)
+                .orElseThrow(() -> new NotFoundException("Row not found with ID: " + rowId));
     }
 
     @Override
-    public void deleteRow(Integer rowId) {
-        repositoryPort.delete(rowId);
+    @Transactional(readOnly = true)
+    public Page<RowResponse> getAll(Pageable pageable) {
+        return repoPort.findAll(pageable).map(rowMapper::toResponse);
     }
 
     @Override
-    public Row getRow(Integer rowId) {
-        return repositoryPort.findById(rowId)
-                .orElseThrow(() -> new RuntimeException("Row not found"));
+    @Transactional(readOnly = true)
+    public Page<RowResponse> getAllByZoneId(Long zoneId, Pageable pageable) {
+        return repoPort.findAllByZone_ZoneId(zoneId, pageable).map(rowMapper::toResponse);
     }
 
     @Override
-    public List<Row> getAllRows() {
-        return repositoryPort.findAll();
+    public void softDelete(Long rowId) {
+        repoPort.findById(rowId).orElseThrow(() -> new RuntimeException("Row not found with ID: " + rowId));
+        repoPort.deleteById(rowId);
+        log.info("Row deleted with ID: {}", rowId);
     }
+
 }

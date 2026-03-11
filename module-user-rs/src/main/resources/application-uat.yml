@@ -1,5 +1,5 @@
 base:
-  url: http://54.241.200.172
+  url: http://202.51.176.30
 
 server:
   port: 8882
@@ -14,4 +14,8 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: ${base.url}/auth-ws
+          issuer-uri: ${base.url}:8881/auth-ws
+
+file:
+  upload-dir: /app/uploads
+  base-url: ${base.url}:8880/user-ws

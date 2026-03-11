@@ -1,6 +1,10 @@
 package com.wms.user.infrastructure.adapter.outbound.persistence.designation.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.wms.user.infrastructure.adapter.outbound.persistence.AuditableJpaEntity;
+import com.wms.user.infrastructure.adapter.outbound.persistence.responsibility.entity.ResponsibilityEntity;
+import com.wms.user.infrastructure.annotations.CreatedCompanyId;
+import com.wms.user.infrastructure.config.CompanyIdEntityListener;
 import jakarta.persistence.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -8,6 +12,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(
@@ -17,8 +24,8 @@ import org.hibernate.annotations.SQLRestriction;
         },
         indexes = {
                 @Index(name = "idx_designation_company", columnList = "company_id"),
-                @Index(name = "idx_designation_code", columnList = "desig_code"),
-                @Index(name = "idx_designation_active", columnList = "is_active")
+                @Index(name = "idx_designation_code",    columnList = "desig_code"),
+                @Index(name = "idx_designation_active",  columnList = "is_active")
         }
 )
 @SQLDelete(sql = "UPDATE designation SET is_active = 0 WHERE designation_id = ?")
@@ -27,6 +34,7 @@ import org.hibernate.annotations.SQLRestriction;
 @Setter
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = false, onlyExplicitlyIncluded = true)
+@EntityListeners(CompanyIdEntityListener.class)
 public class DesignationEntity extends AuditableJpaEntity {
 
     @Id
@@ -41,6 +49,18 @@ public class DesignationEntity extends AuditableJpaEntity {
 
     @Column(name = "desig_name", length = 50, nullable = false)
     private String desigName;
+
+    @Column(name = "company_id")
+    @CreatedCompanyId
+    private Integer companyId;
+
+    // Designation → UserDesignation (one designation can be assigned to many users)
+    @OneToMany(mappedBy = "designation", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference("desig-userdesignations")
+    private List<UserDesignationEntity> userDesignations = new ArrayList<>();
+
+    // Designation → Responsibilities (one designation has many responsibilities)
+    @OneToMany(mappedBy = "designation", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference("desig-responsibilities")
+    private List<ResponsibilityEntity> responsibilities = new ArrayList<>();
 }
-
-

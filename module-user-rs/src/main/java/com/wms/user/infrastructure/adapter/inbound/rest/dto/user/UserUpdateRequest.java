@@ -1,4 +1,3 @@
-// File: infrastructure/adapter/inbound/rest/dto/user/UserUpdateRequest.java
 package com.wms.user.infrastructure.adapter.inbound.rest.dto.user;
 
 import com.wms.user.infrastructure.adapter.outbound.persistence.user.enums.Gender;

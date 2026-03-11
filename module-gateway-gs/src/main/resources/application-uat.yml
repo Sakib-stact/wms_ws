@@ -1,7 +1,9 @@
 base:
-  url: http://192.168.100.29
+  url: http://202.51.176.30
+
 server:
   port: 8880
+
 spring:
   security:
     oauth2:
@@ -12,35 +14,63 @@ spring:
     gateway:
       server:
         webflux:
+          globalcors:
+            corsConfigurations:
+              '[/**]':
+                allowedOrigins: "*"
+                allowedHeaders: "*"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                  - PATCH
+                allowCredentials: false
           routes:
             - id: auth-ws
               uri: ${base.url}:8881
               predicates:
                 - Path=/auth-ws/**
+              filters:
+                - PreserveHostHeader
             - id: user-ws
               uri: ${base.url}:8882
               predicates:
                 - Path=/user-ws/**
+              filters:
+                - PreserveHostHeader
             - id: audit-ws
               uri: ${base.url}:8883
               predicates:
                 - Path=/audit-ws/**
+              filters:
+                - PreserveHostHeader
             - id: notification-ws
               uri: ${base.url}:8884
               predicates:
                 - Path=/notification-ws/**
+              filters:
+                - PreserveHostHeader
             - id: setup-ws
               uri: ${base.url}:8885
               predicates:
                 - Path=/setup-ws/**
+              filters:
+                - PreserveHostHeader
             - id: warehouse-ws
               uri: ${base.url}:8886
               predicates:
                 - Path=/warehouse-ws/**
+              filters:
+                - PreserveHostHeader
             - id: report-ws
               uri: ${base.url}:8887
               predicates:
                 - Path=/report-ws/**
+              filters:
+                - PreserveHostHeader
+
 management:
   endpoints:
     web:
@@ -55,6 +85,10 @@ springdoc:
     enabled: true
     path: /swagger-ui.html
     config-url: /v3/api-docs/swagger-config
+    oauth:
+      client-id: client
+      client-secret: secret
+      token-url: ${base.url}:8881/auth-ws/oauth2/token
     urls:
       - url: /v3/api-docs
         name: API Gateway Service

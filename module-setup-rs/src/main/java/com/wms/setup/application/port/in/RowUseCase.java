@@ -1,19 +1,22 @@
 package com.wms.setup.application.port.in;
 
-
-import com.wms.setup.application.model.Row;
-
-import java.util.List;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.row.RowCreateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.row.RowResponse;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.row.RowUpdateRequest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface RowUseCase {
 
-    Row createRow(Row row);
+    RowResponse create(RowCreateRequest request);
 
-    Row updateRow(Integer rowId, String rowCode, String rowName);
+    RowResponse update(Long rowId, RowUpdateRequest request);
 
-    void deleteRow(Integer rowId);
+    RowResponse getById(Long rowId);
 
-    Row getRow(Integer rowId);
+    Page<RowResponse> getAll(Pageable pageable);
 
-    List<Row> getAllRows();
+    Page<RowResponse> getAllByZoneId(Long zoneId, Pageable pageable);
+
+    void softDelete(Long rowId);
 }

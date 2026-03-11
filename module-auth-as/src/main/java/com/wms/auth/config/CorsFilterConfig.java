@@ -35,7 +35,7 @@ public class CorsFilterConfig implements Filter {
         res.setHeader("Access-Control-Allow-Credentials", "true");
 
         if ("OPTIONS".equalsIgnoreCase(((HttpServletRequest) request).getMethod())) {
-           // res.setHeader("Access-Control-Allow-Origin", "*");
+            // res.setHeader("Access-Control-Allow-Origin", "*");
             res.setStatus(HttpServletResponse.SC_OK);
         } else {
             chain.doFilter(request, res);
@@ -48,3 +48,4 @@ public class CorsFilterConfig implements Filter {
         Filter.super.destroy();
     }
 }
+

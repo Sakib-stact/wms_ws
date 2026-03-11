@@ -1,13 +1,19 @@
 package com.wms.setup.application.port.out;
 
-import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorCreateRequest;
-import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorResponse;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.floor.entity.FloorEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface FloorRepoPort {
-    boolean existingFloorCode(String floreCode);
-    void save(FloorCreateRequest floorCreateRequest);
-    List<FloorResponse> getAll();
-    FloorResponse findById();
+    FloorEntity save(FloorEntity floor);
+    List<FloorEntity> saveAll(List<FloorEntity> floors);
+    Optional<FloorEntity> findById(Long floorId);
+    Page<FloorEntity> findAllByBuildingId(Long buildingId, Pageable pageable);
+    Page<FloorEntity> findAll(Pageable pageable);
+    boolean existsByFloorCode(String floorCode);
+    void deleteById(Long floorId);
+    FloorEntity findAllByFloorNameAndBuildingId(Long buildingId, String floorName);
 }

@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
 
+    <!-- Console appender for all profiles -->
     <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
             <pattern>%d{yyyy-MM-dd HH:mm:ss} %highlight(%-5level) [%blue(%t)] %yellow(%logger).%M\(%line\) %X{user} : %msg%n</pattern>
         </encoder>
     </appender>
 
+    <!-- DEV: console only -->
     <springProfile name="dev">
 
         <logger name="org.springframework" level="info" additivity="false">
@@ -26,24 +28,25 @@
         </root>
     </springProfile>
 
+    <!-- PROD/QA/UAT: console + file (+ email) -->
     <springProfile name="prod,qa,uat">
-        <property name="HOME_LOG" value="${file.separator}mnt${file.separator}logs${file.separator}wms_ms_logs${file.separator}setup_ws_logs${file.separator}setup_ws_log.log"/>
 
+        <property name="HOME_LOG"
+                  value="${file.separator}mnt${file.separator}logs${file.separator}wms_ms_logs${file.separator}setup_ws_logs${file.separator}setup_ws_log.log"/>
+
+        <!-- FILE appender: write INFO and above -->
         <appender name="FILE-ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
-            <filter class="ch.qos.logback.classic.filter.LevelFilter">
-                <level>ERROR</level>
-                <onMatch>ACCEPT</onMatch>
-                <onMismatch>DENY</onMismatch>
-            </filter>
-            <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <!-- Accept INFO, WARN, ERROR, etc. -->
+            <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
                 <level>INFO</level>
-                <onMatch>ACCEPT</onMatch>
-                <onMismatch>DENY</onMismatch>
             </filter>
+
             <file>${HOME_LOG}</file>
 
             <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-                <fileNamePattern>${file.separator}mnt${file.separator}logs${file.separator}wms_ms_logs${file.separator}setup_ws_logs${file.separator}archived${file.separator}setup_ws_logs.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+                <fileNamePattern>
+                    ${file.separator}mnt${file.separator}logs${file.separator}wms_ms_logs${file.separator}setup_ws_logs${file.separator}archived${file.separator}setup_ws_logs.%d{yyyy-MM-dd}.%i.log
+                </fileNamePattern>
                 <maxFileSize>10MB</maxFileSize>
                 <totalSizeCap>10GB</totalSizeCap>
                 <maxHistory>60</maxHistory>
@@ -54,8 +57,9 @@
             </encoder>
         </appender>
 
-        <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener" />
+        <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener"/>
 
+        <!-- EMAIL appender: only ERROR -->
         <appender name="gmailAppender" class="ch.qos.logback.classic.net.SMTPAppender">
             <filter class="ch.qos.logback.classic.filter.LevelFilter">
                 <level>ERROR</level>
@@ -74,17 +78,17 @@
             <subject>WMS-SETUP-WS: %logger{20} - %msg</subject>
             <layout class="ch.qos.logback.classic.html.HTMLLayout"/>
             <cyclicBufferTracker class="ch.qos.logback.core.spi.CyclicBufferTracker">
-                <!-- send just ten log entries per email -->
                 <bufferSize>10</bufferSize>
             </cyclicBufferTracker>
         </appender>
 
+        <!-- Loggers writing to file -->
         <logger name="org.springframework" level="ERROR" additivity="false">
             <appender-ref ref="STDOUT"/>
             <appender-ref ref="FILE-ROLLING"/>
         </logger>
 
-        <logger name="com.wms.setup" level="INFO,ERROR" additivity="false">
+        <logger name="com.wms.setup" level="INFO" additivity="false">
             <appender-ref ref="STDOUT"/>
             <appender-ref ref="FILE-ROLLING"/>
             <appender-ref ref="gmailAppender"/>

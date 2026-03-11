@@ -1,9 +1,9 @@
-// File: infrastructure/adapter/inbound/rest/dto/user/UserRegistrationRequest.java
 package com.wms.user.infrastructure.adapter.inbound.rest.dto.user;
 
 import com.wms.user.infrastructure.adapter.outbound.persistence.user.enums.Gender;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -47,6 +47,8 @@ public class UserRegistrationRequest {
     private String nationality;
 
     private Gender gender;
+
+    private Integer deptId;
 
     @Size(max = 250, message = "Avatar URL must not exceed 250 characters")
     private String avatarUrl;

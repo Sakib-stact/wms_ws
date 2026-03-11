@@ -36,7 +36,7 @@ public class AppController {
     public ResponseEntity<ApiResponse<AppResponse>> create(@Valid @RequestBody AppCreateRequest request) {
 
         try {
-            log.info("Creating new app with code: {}", request.getAppCode());
+            log.info("Creating new app with code: {}", request.appCode());
 
             AppResponse response = appUseCase.create(request);
             return new ResponseEntity<>(

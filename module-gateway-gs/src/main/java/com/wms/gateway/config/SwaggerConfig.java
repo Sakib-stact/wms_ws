@@ -1,5 +1,4 @@
 package com.wms.gateway.config;
-
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
@@ -9,17 +8,12 @@ import io.swagger.v3.oas.models.security.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import java.util.Map;
-
 @Configuration
 public class SwaggerConfig {
-
     private static final String OAUTH_SCHEME = "auth";
-
     @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
     String authURL;
-
     @Bean
     public OpenAPI openAPI() {
         return new OpenAPI()
@@ -28,7 +22,7 @@ public class SwaggerConfig {
                 .components(new Components()
                         .addSecuritySchemes(OAUTH_SCHEME, createOAuthScheme()))
                 .addSecurityItem(new SecurityRequirement().addList(OAUTH_SCHEME))
-               // .paths(PathSelectors.regex("/my-prefix/.*"))
+                // .paths(PathSelectors.regex("/my-prefix/.*"))
                 .info(new Info().title("WMS - Gateway API")
                         .description("Gateway Service")
                         .version("1.0.1").contact(new Contact().name("Md. Akramul Hasan")
@@ -36,11 +30,9 @@ public class SwaggerConfig {
                         .license(new License().name("Commercial License")
                                 .url("API license URL")));
     }
-
     private SecurityScheme createOAuthScheme() {
         return new SecurityScheme().type(SecurityScheme.Type.OAUTH2).flows(createOAuthFlows());
     }
-
     private OAuthFlows createOAuthFlows() {
         final var oauthFlow = new OAuthFlow()
                 .authorizationUrl(authURL + "/oauth2/token" )
@@ -50,6 +42,4 @@ public class SwaggerConfig {
                 .extensions(Map.of("grant_type", "password"));
         return new OAuthFlows().password(oauthFlow);
     }
-
-
 }

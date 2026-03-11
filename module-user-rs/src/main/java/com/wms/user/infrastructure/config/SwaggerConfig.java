@@ -47,9 +47,6 @@ public class SwaggerConfig {
                                 .url("API license URL")));
     }
 
-
-
-
     private SecurityScheme createOAuthScheme() {
         return new SecurityScheme().type(SecurityScheme.Type.OAUTH2).flows(createOAuthFlows());
     }
