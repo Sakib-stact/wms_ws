@@ -3,16 +3,11 @@ package com.wms.setup.infrastructure.adapter.inbound.rest.dto.room;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.util.List;
+
 public record RoomCreateRequest(
 
         @NotNull(message = "Floor ID is required")
         Long floorId,
-
-        @Size(max = 150, message = "Room name must not exceed 150 characters")
-        String roomName,
-        Double roomLength,
-        Double roomWidth,
-        Double roomHeight,
-        Double usableArea,
-        Integer numberOfZones
+        List<RoomItemRequest> rooms
 ) {}

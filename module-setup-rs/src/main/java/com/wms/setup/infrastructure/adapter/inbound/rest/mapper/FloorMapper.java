@@ -17,6 +17,7 @@ public interface FloorMapper {
     FloorEntity toEntity(FloorCreateRequest request);
 
     @Mapping(target = "buildingId", source = "building.id")
+    @Mapping(target = "buildingName", source = "building.buildingName")
     FloorResponse toResponse(FloorEntity entity);
 
     @Mapping(target = "floorId", ignore = true)
@@ -24,3 +25,4 @@ public interface FloorMapper {
     @Mapping(target = "building", ignore = true)
     void updateEntity(FloorUpdateRequest request, @MappingTarget FloorEntity entity);
 }
+

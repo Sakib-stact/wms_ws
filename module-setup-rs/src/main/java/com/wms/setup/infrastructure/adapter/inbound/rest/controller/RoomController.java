@@ -7,6 +7,8 @@ import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomCreateRequ
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomUpdateRequest;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -18,6 +20,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Tag(name = "Room", description = "Room management APIs")
 @RestController
@@ -34,11 +38,11 @@ public class RoomController {
     @Operation(summary = "Create new room", description = "Create a new room under a floor")
     @PostMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<RoomResponse>> create(@Valid @RequestBody RoomCreateRequest request) {
+    public ResponseEntity<ApiResponse<List<RoomResponse>>> create(@Valid @RequestBody RoomCreateRequest request) {
         try {
             log.info("Creating new room for floor ID: {}", request.floorId());
 
-            RoomResponse response = roomUseCase.create(request);
+            List<RoomResponse> response = roomUseCase.create(request);
             return new ResponseEntity<>(
                     ResponseHandler.success("Room created successfully", response),
                     HttpStatus.CREATED
@@ -78,7 +82,15 @@ public class RoomController {
     @Operation(summary = "Get room by ID", description = "Retrieve a room by its ID")
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<RoomResponse>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<RoomResponse>> getById(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
+            @PathVariable Long id) {
         try {
             log.info("Fetching room with ID: {}", id);
 
@@ -99,6 +111,13 @@ public class RoomController {
     @GetMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<Page<RoomResponse>>> getAll(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
             @ParameterObject @PageableDefault(size = 20) Pageable pageable) {
         log.info("Fetching all rooms - page: {}, size: {}", pageable.getPageNumber(), pageable.getPageSize());
 

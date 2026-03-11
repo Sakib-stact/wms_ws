@@ -6,6 +6,8 @@ import com.wms.setup.application.port.in.SupplierUseCase;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.supplier.SupplierCreateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.supplier.SupplierResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.supplier.SupplierUpdateRequest;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
@@ -94,7 +96,15 @@ public class SupplierController {
     )
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<SupplierResponse>> getById(@PathVariable Integer id) {
+    public ResponseEntity<ApiResponse<SupplierResponse>> getById(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
+            @PathVariable Integer id) {
 
         try {
             log.info("Fetching supplier with ID: {}", id);
@@ -123,6 +133,13 @@ public class SupplierController {
     @GetMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
     public ResponseEntity<ApiResponse<Page<SupplierResponse>>> getAll(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
             @ParameterObject @PageableDefault(size = 20) Pageable pageable,
             @RequestParam(required = false) String searchTerm) {
 

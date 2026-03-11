@@ -42,16 +42,27 @@ public class RawMaterialEntity extends AuditableJpaEntity {
     @Column(name = "MATERIAL_TYPE", length = 3)
     private String materialType;
 
-    @Column(name = "MIN_SAMPLE_QTY", precision = 14)
-    private Double minSampleQty;
-
-    @ManyToOne(fetch = FetchType.LAZY)
+    /*@ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(
             name = "UOM_ID",
             nullable = false,
             foreignKey = @ForeignKey(name = "FK_RAW_MATERIAL_UOM")
     )
-    private UomEntity uom;
+    private UomEntity uom;*/
+
+    @ManyToOne
+    @JoinColumn(name = "sampling_uom_id")
+    private UomEntity samplingUom;
+
+    @Column(name = "SAMPLING_QTY", precision = 14)
+    private Double samplingQty;
+
+    @ManyToOne
+    @JoinColumn(name = "low_stock_uom_id")
+    private UomEntity lowStockUom;
+
+    @Column(name = "LOW_STOCK_QTY", precision = 14)
+    private Double lowStockQty;
 
     @Column(name = "RE_TEST_PERIOD", precision = 10)
     private Double reTestPeriod;
@@ -59,12 +70,7 @@ public class RawMaterialEntity extends AuditableJpaEntity {
     @Column(name = "PERIOD_IDENTIFIER", length = 2)
     private String periodIdentifier;
 
-    @Column(name = "LOW_STOCK_ALERT_QTY", precision = 14)
-    private Double lowStockAlertQty;
-
     @Column(name = "PACK_SIZE", length = 20)
     private String packSize;
 
-    @Column(name = "IS_ACTIVE", nullable = false)
-    private Integer isActive = 1;
 }

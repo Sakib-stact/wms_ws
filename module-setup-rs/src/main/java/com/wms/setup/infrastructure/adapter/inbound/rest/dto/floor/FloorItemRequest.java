@@ -1,0 +1,13 @@
+package com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
+
+public record FloorItemRequest(
+        @Size(max = 150, message = "Floor name must not exceed 150 characters")
+        String floorName,
+
+        @Min(value = 0, message = "Number of rooms must be 0 or more")
+        Integer numberOfRooms
+
+) {}

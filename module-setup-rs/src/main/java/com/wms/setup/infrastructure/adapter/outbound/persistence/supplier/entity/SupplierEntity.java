@@ -52,4 +52,17 @@ public class SupplierEntity extends AuditableJpaEntity {
             foreignKey = @ForeignKey(name = "FK_SUPPLIER_COUNTRY")
     )
     private Country country;
+
+    @Column(name = "CONTACT_PERSON", length = 150)
+    private String contactPerson;
+
+    @Column(name = "CONTACT_NUMBER", length = 30)
+    private String contactNumber;
+
+    @Column(name = "EMAIL_ADDRESS", length = 150)
+    private String emailAddress;
+
+    @Column(name = "SUPPLIER_ADDRESS", length = 500)
+    private String supplierAddress;
+    
 }

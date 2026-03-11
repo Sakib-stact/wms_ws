@@ -7,6 +7,8 @@ import com.wms.setup.infrastructure.adapter.outbound.persistence.room.entity.Roo
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+import org.mapstruct.BeanMapping;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
 @Mapper(componentModel = "spring")
 public interface RoomMapper {
@@ -17,10 +19,10 @@ public interface RoomMapper {
     RoomEntity toEntity(RoomCreateRequest request);
 
     @Mapping(target = "floorId", source = "floor.floorId")
-    @Mapping(target = "floorCode", source = "floor.floorCode")
     @Mapping(target = "floorName", source = "floor.floorName")
     RoomResponse toResponse(RoomEntity entity);
 
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "roomId", ignore = true)
     @Mapping(target = "roomCode", ignore = true)
     @Mapping(target = "floor", ignore = true)
