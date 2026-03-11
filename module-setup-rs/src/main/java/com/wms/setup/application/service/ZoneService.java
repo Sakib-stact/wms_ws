@@ -5,6 +5,7 @@ import com.wms.setup.application.port.in.ZoneUseCase;
 import com.wms.setup.application.port.out.RowRepoPort;
 import com.wms.setup.application.port.out.ZoneRepoPort;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneCreateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneItemRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneUpdateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.ZoneMapper;
@@ -17,6 +18,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -29,7 +31,7 @@ public class ZoneService implements ZoneUseCase {
     private final ZoneMapper zoneMapper;
     private final RowRepoPort rowRepoPort;
 
-    @Override
+    /*@Override
     @Transactional
     public ZoneResponse create(ZoneCreateRequest request) {
         log.info("Creating Zone for Room ID: {}", request.getRoomId());
@@ -63,6 +65,66 @@ public class ZoneService implements ZoneUseCase {
 
         log.info("Zone created with ID: {} and code: {}", saved.getZoneId(), saved.getZoneCode());
         return zoneMapper.toResponse(saved);
+    }*/
+
+    @Override
+    @Transactional
+    public List<ZoneResponse> create(ZoneCreateRequest request) {
+
+        log.info("Creating Zones for Room ID: {}", request.getRoomId());
+
+        List<ZoneEntity> zoneList = new ArrayList<>();
+        List<RowEntity> rowList = new ArrayList<>();
+
+        //  Prepare Zones
+        for (ZoneItemRequest zoneReq : request.getZones()) {
+
+            ZoneEntity existingZone =
+                    zoneRepoPort.findByZoneNameAndRoomId(request.getRoomId(), zoneReq.getZoneName());
+
+            if (existingZone == null) {
+                throw new NotFoundException(
+                        "Zone '" + zoneReq.getZoneName() +
+                                "' Not Found under room ID: " + request.getRoomId());
+            }
+
+            existingZone.setNumberOfRows(zoneReq.getNumberOfRows());
+            zoneList.add(existingZone);
+        }
+
+        // Save all zones together
+        List<ZoneEntity> savedZones = zoneRepoPort.saveAll(zoneList);
+
+        //  Generate rows for each zone
+        for (int z = 0; z < savedZones.size(); z++) {
+
+            ZoneEntity savedZone = savedZones.get(z);
+            ZoneItemRequest zoneReq = request.getZones().get(z);
+
+            if (zoneReq.getNumberOfRows() != null && zoneReq.getNumberOfRows() > 0) {
+
+                List<RowEntity> rows = IntStream.rangeClosed(1, zoneReq.getNumberOfRows())
+                        .mapToObj(i -> {
+                            RowEntity row = new RowEntity();
+                            row.setRowCode(savedZone.getZoneCode() + "-RW" + i);
+                            row.setRowName("Row-" + i);
+                            row.setZone(savedZone);
+                            return row;
+                        })
+                        .toList();
+
+                rowList.addAll(rows);
+            }
+        }
+
+        // Save all rows together
+        rowRepoPort.saveAll(rowList);
+
+        log.info("Saved {} zones and {} rows", savedZones.size(), rowList.size());
+
+        return savedZones.stream()
+                .map(zoneMapper::toResponse)
+                .toList();
     }
 
     @Override

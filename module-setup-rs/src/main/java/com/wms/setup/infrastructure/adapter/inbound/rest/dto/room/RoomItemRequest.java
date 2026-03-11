@@ -1,0 +1,9 @@
+package com.wms.setup.infrastructure.adapter.inbound.rest.dto.room;
+
+import jakarta.validation.constraints.Size;
+
+public record RoomItemRequest(
+        @Size(max = 150, message = "Room name must not exceed 150 characters")
+        String roomName,
+        Integer numberOfZones
+) {}

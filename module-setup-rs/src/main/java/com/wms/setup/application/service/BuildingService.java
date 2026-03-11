@@ -49,7 +49,7 @@ public class BuildingService implements BuildingUseCase {
             List<FloorEntity> floors = IntStream.rangeClosed(1, request.numberOfFloors())
                     .mapToObj(i -> FloorEntity.builder()
                             .floorCode(savedEntity.getBuildingCode() + "-L" + i)
-                            .floorName("Level " + i)
+                            .floorName("Level-" + i)
                             .building(savedEntity)
                             .build())
                     .toList();

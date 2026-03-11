@@ -1,5 +1,6 @@
 package com.wms.setup.application.service;
 
+import com.wms.commons.exception.NotFoundException;
 import com.wms.setup.application.port.in.RawMaterialUseCase;
 import com.wms.setup.application.port.out.RawMaterialRepoPort;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.rawmaterial.RawMaterialCreateRequest;
@@ -14,6 +15,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Service
 @RequiredArgsConstructor
@@ -33,20 +38,25 @@ public class RawMaterialService implements RawMaterialUseCase {
             throw new IllegalArgumentException("Material code already exists");
         }
 
-        UomEntity uom = uomJpaRepo.findById(request.getUomId())
-                .orElseThrow(() -> new IllegalArgumentException("UOM not found"));
+        UomEntity samplingUom  = uomJpaRepo.findById(request.getSamplingUomId())
+                .orElseThrow(() -> new NotFoundException("UOM not found Id: " + request.getSamplingUomId() ));
+        log.info("Sampling UOM: {}", samplingUom.getUomId());
+
+        UomEntity lowStockUom   = uomJpaRepo.findById(request.getLowStockUomId())
+                .orElseThrow(() -> new NotFoundException("UOM not found Id: " + request.getLowStockUomId() ));
+        log.info("Low Stock UOM: {}", lowStockUom.getUomId());
 
         RawMaterialEntity entity = new RawMaterialEntity();
         entity.setMaterialCode(request.getMaterialCode().toUpperCase());
         entity.setMaterialName(request.getMaterialName());
         entity.setMaterialType(request.getMaterialType());
-        entity.setMinSampleQty(request.getMinSampleQty());
-        entity.setUom(uom);
+        entity.setSamplingQty(request.getSamplingQty());
+        entity.setSamplingUom(samplingUom);
+        entity.setLowStockUom(lowStockUom);
         entity.setReTestPeriod(request.getReTestPeriod());
         entity.setPeriodIdentifier(request.getPeriodIdentifier());
-        entity.setLowStockAlertQty(request.getLowStockAlertQty());
+        entity.setLowStockQty(request.getLowStockQty());
         entity.setPackSize(request.getPackSize());
-        entity.setIsActive(1);
 
         RawMaterialEntity saved = repoPort.save(entity);
 
@@ -71,13 +81,19 @@ public class RawMaterialService implements RawMaterialUseCase {
         if (request.getMaterialType() != null)
             entity.setMaterialType(request.getMaterialType());
 
-        if (request.getMinSampleQty() != null)
-            entity.setMinSampleQty(request.getMinSampleQty());
+        if (request.getSamplingQty() != null)
+            entity.setSamplingQty(request.getSamplingQty());
 
-        if (request.getUomId() != null) {
-            UomEntity uom = uomJpaRepo.findById(request.getUomId())
-                    .orElseThrow(() -> new IllegalArgumentException("UOM not found"));
-            entity.setUom(uom);
+        if (request.getSamplingUomId() != null) {
+            UomEntity samplingUom = uomJpaRepo.findById(request.getSamplingUomId())
+                    .orElseThrow(() -> new NotFoundException("UOM not found"));
+            entity.setSamplingUom(samplingUom);
+        }
+
+        if (request.getLowStockUomId() != null) {
+            UomEntity lowStockUom = uomJpaRepo.findById(request.getLowStockUomId())
+                    .orElseThrow(() -> new NotFoundException("UOM not found"));
+            entity.setLowStockUom(lowStockUom);
         }
 
         if (request.getReTestPeriod() != null)
@@ -86,8 +102,8 @@ public class RawMaterialService implements RawMaterialUseCase {
         if (request.getPeriodIdentifier() != null)
             entity.setPeriodIdentifier(request.getPeriodIdentifier());
 
-        if (request.getLowStockAlertQty() != null)
-            entity.setLowStockAlertQty(request.getLowStockAlertQty());
+        if (request.getLowStockQty() != null)
+            entity.setLowStockQty(request.getLowStockQty());
 
         if (request.getPackSize() != null)
             entity.setPackSize(request.getPackSize());
@@ -97,7 +113,7 @@ public class RawMaterialService implements RawMaterialUseCase {
 
     @Override
     @Transactional(readOnly = true)
-    public RawMaterialResponse getById(Long id) {
+    public RawMaterialResponse getById(Long id,String timezone) {
 
         log.info("Fetching Raw Material with ID: {}", id);
 
@@ -107,12 +123,12 @@ public class RawMaterialService implements RawMaterialUseCase {
                     return new IllegalArgumentException("Material not found");
                 });
 
-        return toResponse(entity);
+        return toResponse(entity,timezone);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public Page<RawMaterialResponse> getAll(Pageable pageable, String searchTerm) {
+    public Page<RawMaterialResponse> getAll(Pageable pageable, String searchTerm,String timezone) {
 
         log.info("Fetching Raw Material list - page: {}, size: {}",
                 pageable.getPageNumber(),
@@ -123,7 +139,8 @@ public class RawMaterialService implements RawMaterialUseCase {
                         ? repoPort.findAll(pageable)
                         : repoPort.search(searchTerm, pageable);
 
-        return page.map(this::toResponse);
+        /*return page.map(this::toResponse);*/
+        return page.map(entity -> toResponse(entity, timezone));
     }
 
     @Override
@@ -149,18 +166,46 @@ public class RawMaterialService implements RawMaterialUseCase {
         response.setMaterialCode(entity.getMaterialCode());
         response.setMaterialName(entity.getMaterialName());
         response.setMaterialType(entity.getMaterialType());
-        response.setMinSampleQty(entity.getMinSampleQty());
-        response.setUomId(entity.getUom().getUomId());
-        response.setUomCode(entity.getUom().getUomCode());
+        response.setSamplingQty(entity.getSamplingQty());
+        response.setSamplingUom(entity.getSamplingUom().getUomName());
+        response.setLowStockUom(entity.getLowStockUom().getUomName());
         response.setReTestPeriod(entity.getReTestPeriod());
         response.setPeriodIdentifier(entity.getPeriodIdentifier());
-        response.setLowStockAlertQty(entity.getLowStockAlertQty());
+        response.setLowStockQty(entity.getLowStockQty());
         response.setPackSize(entity.getPackSize());
 
         // audit fields
         response.setIsActive(entity.getIsActive());
         response.setEntryBy(entity.getEntryBy());
-        response.setCreatedAt(entity.getCreatedAt());
+
+        return response;
+    }
+
+    private RawMaterialResponse toResponse(RawMaterialEntity entity, String timezone) {
+
+        ZoneId clientZone = ZoneId.of(timezone);
+
+        LocalDateTime createdAt = entity.getCreatedAt()
+                .atZone(clientZone)
+                .toLocalDateTime();
+
+        RawMaterialResponse response = new RawMaterialResponse();
+        response.setMaterialId(entity.getMaterialId());
+        response.setMaterialCode(entity.getMaterialCode());
+        response.setMaterialName(entity.getMaterialName());
+        response.setMaterialType(entity.getMaterialType());
+        response.setSamplingQty(entity.getSamplingQty());
+        response.setSamplingUom(entity.getSamplingUom().getUomName());
+        response.setLowStockUom(entity.getLowStockUom().getUomName());
+        response.setReTestPeriod(entity.getReTestPeriod());
+        response.setPeriodIdentifier(entity.getPeriodIdentifier());
+        response.setLowStockQty(entity.getLowStockQty());
+        response.setPackSize(entity.getPackSize());
+
+        // audit fields
+        response.setIsActive(entity.getIsActive());
+        response.setEntryBy(entity.getEntryBy());
+        response.setCreatedAt(createdAt);
 
         return response;
     }
