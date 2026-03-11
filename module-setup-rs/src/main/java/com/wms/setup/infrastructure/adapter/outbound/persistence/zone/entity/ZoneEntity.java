@@ -40,6 +40,9 @@ public class ZoneEntity extends AuditableJpaEntity {
     @Column(name = "zone_name", length = 100)
     private String zoneName;
 
+    @Column(name="number_of_rows")
+    private Integer numberOfRows;
+
     @ManyToOne
     @JoinColumn(name = "room_id", nullable = false)
     private RoomEntity room;

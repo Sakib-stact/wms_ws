@@ -6,9 +6,11 @@ import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneUpdateRequ
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+
 public interface ZoneUseCase {
 
-    ZoneResponse create(ZoneCreateRequest request);
+    List<ZoneResponse> create(ZoneCreateRequest request);
 
     ZoneResponse update(Long zoneId, ZoneUpdateRequest request);
 

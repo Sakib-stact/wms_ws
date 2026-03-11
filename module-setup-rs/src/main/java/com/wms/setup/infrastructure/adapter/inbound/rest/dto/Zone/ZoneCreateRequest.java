@@ -4,13 +4,13 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 public class ZoneCreateRequest {
 
     @NotNull(message = "Room id is required")
     private Long roomId;
-    private String zoneName;
-    private String zoneCode;
-    private Integer numberOfRows;
+    private List<ZoneItemRequest> zones;
 }

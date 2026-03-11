@@ -21,10 +21,13 @@ public class RawMaterialCreateRequest {
 
     @Digits(integer = 14, fraction = 4,
             message = "Minimum sample quantity must be a valid numeric value (max 14 digits)")
-    private Double minSampleQty;
+    private Double samplingQty;
 
-    @NotNull(message = "UOM is required")
-    private Integer uomId;
+    @NotNull(message = "sampling Uom is required")
+    private Integer samplingUomId;
+
+    @NotNull(message = "lowStock Uom is required")
+    private Integer lowStockUomId;
 
     @Digits(integer = 10, fraction = 4,
             message = "Re-test period must be a valid numeric value (max 10 digits)")
@@ -37,7 +40,7 @@ public class RawMaterialCreateRequest {
 
     @Digits(integer = 14, fraction = 4,
             message = "Low stock alert quantity must be a valid numeric value (max 14 digits)")
-    private Double lowStockAlertQty;
+    private Double lowStockQty;
 
     @Size(max = 20, message = "Pack size must not exceed 20 characters")
     private String packSize;

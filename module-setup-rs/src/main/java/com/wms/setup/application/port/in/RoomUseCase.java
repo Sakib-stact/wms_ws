@@ -6,11 +6,19 @@ import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomUpdateRequ
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+
 public interface RoomUseCase {
-    RoomResponse create(RoomCreateRequest request);
+
+    List<RoomResponse> create(RoomCreateRequest request);
+
     RoomResponse update(Long roomId, RoomUpdateRequest request);
+
     RoomResponse getById(Long roomId);
+
     Page<RoomResponse> getAll(Pageable pageable);
+
     Page<RoomResponse> getAllByFloor(Long floorId, Pageable pageable);
+
     void softDelete(Long roomId);
 }
