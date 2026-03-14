@@ -8,6 +8,7 @@ import lombok.Setter;
 @Setter
 public class RawMaterialUpdateRequest {
 
+    @NotBlank(message = "Material code is required")
     @Size(max = 20, message = "Material code must not exceed 20 characters")
     private String materialCode;
 
@@ -15,27 +16,31 @@ public class RawMaterialUpdateRequest {
     private String materialName;
 
     @Size(max = 3, message = "Material type must not exceed 3 characters")
-    @Pattern(regexp = "A|E", message = "Material type must be A or E")
+    @Pattern(regexp = "A|E", message = "Material type must be A (API) or E (Excipients)")
     private String materialType;
 
     @Digits(integer = 14, fraction = 4,
-            message = "Minimum sample quantity must be valid (max 14 digits)")
-    private Double minSampleQty;
+            message = "Minimum sample quantity must be a valid numeric value (max 14 digits)")
+    private Double samplingQty;
 
-    private Integer uomId;
+    @NotNull(message = "sampling Uom is required")
+    private Integer samplingUomId;
+
+    @NotNull(message = "lowStock Uom is required")
+    private Integer lowStockUomId;
 
     @Digits(integer = 10, fraction = 4,
-            message = "Re-test period must be valid (max 10 digits)")
+            message = "Re-test period must be a valid numeric value (max 10 digits)")
     private Double reTestPeriod;
 
     @Size(max = 2, message = "Period identifier must not exceed 2 characters")
     @Pattern(regexp = "Y|M|W|D",
-            message = "Period identifier must be Y, M, W or D")
+            message = "Period identifier must be Y (Year), M (Month), W (Week), or D (Day)")
     private String periodIdentifier;
 
     @Digits(integer = 14, fraction = 4,
-            message = "Low stock alert quantity must be valid (max 14 digits)")
-    private Double lowStockAlertQty;
+            message = "Low stock alert quantity must be a valid numeric value (max 14 digits)")
+    private Double lowStockQty;
 
     @Size(max = 20, message = "Pack size must not exceed 20 characters")
     private String packSize;

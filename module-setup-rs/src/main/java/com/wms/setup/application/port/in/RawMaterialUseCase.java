@@ -12,9 +12,9 @@ public interface RawMaterialUseCase {
 
     RawMaterialResponse update(Long materialId, RawMaterialUpdateRequest request);
 
-    RawMaterialResponse getById(Long materialId);
+    RawMaterialResponse getById(Long materialId,String timezone);
 
-    Page<RawMaterialResponse> getAll(Pageable pageable, String searchTerm);
+    Page<RawMaterialResponse> getAll(Pageable pageable, String searchTerm,String timezone);
 
     void softDelete(Long materialId);
 }

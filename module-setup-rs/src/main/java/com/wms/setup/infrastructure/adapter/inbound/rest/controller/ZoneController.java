@@ -22,6 +22,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Tag(name = "Zone", description = "Zone management APIs")
 @RestController
 @RequestMapping("/api/v1/zones")
@@ -34,11 +36,11 @@ public class ZoneController {
     @Operation(summary = "Create new zone", description = "Create a new zone under a room")
     @PostMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<ZoneResponse>> create(@Valid @RequestBody ZoneCreateRequest request) {
+    public ResponseEntity<ApiResponse<List<ZoneResponse>>> create(@Valid @RequestBody ZoneCreateRequest request) {
         try {
             log.info("Creating new zone for room ID: {}", request.getRoomId());
 
-            ZoneResponse response = zoneUseCase.create(request);
+            List<ZoneResponse> response = zoneUseCase.create(request);
             return new ResponseEntity<>(
                     ResponseHandler.success("Zone created successfully", response),
                     HttpStatus.CREATED

@@ -209,7 +209,7 @@ public class SecurityConfig {
                 context.getClaims().claim("companyId", user.getCompanyId());
                 context.getClaims().claim("departmentId", user.getDepartmentId());
                 context.getClaims().claim("roleAccess", user.getRoleAppAccess());
-//                context.getClaims().claim("appId", user.getAppId());
+                context.getClaims().claim("appId", user.getAppId());
             }
             if (OAuth2TokenType.ACCESS_TOKEN.equals(context.getTokenType())) {
                 Set<String> authorities = principal.getAuthorities().stream().map(GrantedAuthority::getAuthority)

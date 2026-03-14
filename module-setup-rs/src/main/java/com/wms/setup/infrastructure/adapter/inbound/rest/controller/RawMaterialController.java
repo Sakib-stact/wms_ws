@@ -96,7 +96,7 @@ public class RawMaterialController {
 
             return ResponseEntity.ok(
                     ResponseHandler.success("Raw Material fetched successfully",
-                            useCase.getById(id))
+                            useCase.getById(id,timezone))
             );
 
         } catch (RuntimeException ex) {
@@ -130,7 +130,7 @@ public class RawMaterialController {
 
             return ResponseEntity.ok(
                     ResponseHandler.success("Raw Materials fetched successfully",
-                            useCase.getAll(pageable, searchTerm))
+                            useCase.getAll(pageable, searchTerm,timezone))
             );
 
         } catch (RuntimeException ex) {

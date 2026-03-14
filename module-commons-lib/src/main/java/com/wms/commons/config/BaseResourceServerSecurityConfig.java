@@ -33,7 +33,8 @@ public class BaseResourceServerSecurityConfig {
             "/v3/api-docs/**",
             "/swagger-ui/**",
             "/api/v1/**",
-            "/actuator/**"
+            "/actuator/**",
+            "/files/**"
     };
 
     @Bean

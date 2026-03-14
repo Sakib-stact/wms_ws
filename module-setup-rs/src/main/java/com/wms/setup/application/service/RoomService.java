@@ -7,6 +7,7 @@ import com.wms.setup.application.port.out.FloorRepoPort;
 import com.wms.setup.application.port.out.RoomRepoPort;
 import com.wms.setup.application.port.out.ZoneRepoPort;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomCreateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomItemRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.room.RoomUpdateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.RoomMapper;
@@ -21,6 +22,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -35,60 +37,124 @@ public class RoomService implements RoomUseCase {
     private final RoomMapper roomMapper;
     private final ZoneRepoPort zoneRepoPort;
 
+//    @Override
+//    @Transactional
+//    public RoomResponse create(RoomCreateRequest request) {
+//        log.info("Creating room for floor ID: {} and building ID: {}", request.floorId(), request.buildingId());
+//
+//        FloorEntity floor = floorRepoPort.findById(request.floorId())
+//                .orElseThrow(() -> new NotFoundException(
+//                        "Floor not found with ID: " + request.floorId()));
+//
+//        BuildingEntity building = buildingRepoPort.findById(request.buildingId())
+//                .orElseThrow(() -> new NotFoundException(
+//                        "Building not found with ID: " + request.buildingId()));
+//
+//        RoomEntity existingRoom = roomRepoPort.findByRoomNameAndFloorId(
+//                request.floorId(),
+//                request.roomName()
+//        );
+//
+//        if(existingRoom == null) {
+//            throw new NotFoundException(
+//                    "Room '" + request.roomName() + "' not found under floor ID: " + request.floorId()
+//            );
+//        }
+//
+//        existingRoom.setFloor(floor);
+//        existingRoom.setBuilding(building);
+//
+//        if (request.roomLength() != null) existingRoom.setRoomLength(request.roomLength());
+//        if (request.roomWidth() != null)  existingRoom.setRoomWidth(request.roomWidth());
+//        if (request.roomHeight() != null) existingRoom.setRoomHeight(request.roomHeight());
+//        if (request.usableArea() != null) existingRoom.setUsableArea(request.usableArea());
+//
+//        RoomEntity saved = roomRepoPort.save(existingRoom);
+//
+//        // Auto-generate zone shells
+//        if (request.numberOfZones() != null && request.numberOfZones() > 0) {
+//
+//            // Zone are implemented letter.
+//            List<ZoneEntity> zones = IntStream.rangeClosed(1, request.numberOfZones())
+//                    .mapToObj(i -> {
+//                        ZoneEntity zone = new ZoneEntity();
+//                        zone.setZoneCode(saved.getRoomCode() + "-Z" + i);
+//                        zone.setZoneName("Zone-" + i);
+//                        zone.setRoom(saved);
+//                        return zone;
+//                    })
+//                    .toList();
+//
+//            zoneRepoPort.saveAll(zones);
+//            log.info("Auto-generated {} zones for room ID: {}", zones.size(), saved.getRoomId());
+//        }
+//
+//        log.info("Room created with ID: {} and code: {}", saved.getRoomId(), saved.getRoomCode());
+//        return roomMapper.toResponse(saved);
+//    }
+
     @Override
     @Transactional
-    public RoomResponse create(RoomCreateRequest request) {
-        log.info("Creating room for floor ID: {} and building ID: {}", request.floorId(), request.buildingId());
+    public List<RoomResponse> create(RoomCreateRequest request) {
 
         FloorEntity floor = floorRepoPort.findById(request.floorId())
-                .orElseThrow(() -> new NotFoundException(
-                        "Floor not found with ID: " + request.floorId()));
+                .orElseThrow(() ->
+                        new NotFoundException("Floor not found with ID: " + request.floorId()));
 
-        BuildingEntity building = buildingRepoPort.findById(request.buildingId())
-                .orElseThrow(() -> new NotFoundException(
-                        "Building not found with ID: " + request.buildingId()));
+        List<RoomEntity> roomList = new ArrayList<>();
+        List<ZoneEntity> zoneList = new ArrayList<>();
 
-        RoomEntity existingRoom = roomRepoPort.findByRoomNameAndFloorId(
-                request.floorId(),
-                request.roomName()
-        );
+        //  Prepare Rooms
+        for (RoomItemRequest roomReq : request.rooms()) {
 
-        if(existingRoom == null) {
-            throw new NotFoundException(
-                    "Room '" + request.roomName() + "' not found under floor ID: " + request.floorId()
+            RoomEntity existingRoom = roomRepoPort.findByRoomNameAndFloorId(
+                    request.floorId(),
+                    roomReq.roomName()
             );
+            if (existingRoom == null) {
+                throw new NotFoundException(
+                        "Room '" + roomReq.roomName() +
+                                "' not found under floor ID: " + request.floorId());
+            }
+            existingRoom.setFloor(floor);
+            existingRoom.setNumberOfZones(roomReq.numberOfZones());
+            roomList.add(existingRoom);
         }
 
-        existingRoom.setFloor(floor);
-        existingRoom.setBuilding(building);
+        // Save all rooms
+        List<RoomEntity> savedRooms = roomRepoPort.saveAll(roomList);
 
-        if (request.roomLength() != null) existingRoom.setRoomLength(request.roomLength());
-        if (request.roomWidth() != null)  existingRoom.setRoomWidth(request.roomWidth());
-        if (request.roomHeight() != null) existingRoom.setRoomHeight(request.roomHeight());
-        if (request.usableArea() != null) existingRoom.setUsableArea(request.usableArea());
 
-        RoomEntity saved = roomRepoPort.save(existingRoom);
+        // Generate Zones
+        for (int r = 0; r < savedRooms.size(); r++) {
 
-        // Auto-generate zone shells
-        if (request.numberOfZones() != null && request.numberOfZones() > 0) {
+            RoomEntity savedRoom = savedRooms.get(r);
+            RoomItemRequest roomReq = request.rooms().get(r);
 
-            // Zone are implemented letter.
-            List<ZoneEntity> zones = IntStream.rangeClosed(1, request.numberOfZones())
-                    .mapToObj(i -> {
-                        ZoneEntity zone = new ZoneEntity();
-                        zone.setZoneCode(saved.getRoomCode() + "-Z" + i);
-                        zone.setZoneName("Zone-" + i);
-                        zone.setRoom(saved);
-                        return zone;
-                    })
-                    .toList();
+            if (roomReq.numberOfZones() != null && roomReq.numberOfZones() > 0) {
+                List<ZoneEntity> zones = IntStream.rangeClosed(1, roomReq.numberOfZones())
+                        .mapToObj(i -> {
+                            ZoneEntity zone = new ZoneEntity();
 
-            zoneRepoPort.saveAll(zones);
-            log.info("Auto-generated {} zones for room ID: {}", zones.size(), saved.getRoomId());
+                            zone.setZoneCode(savedRoom.getRoomCode() + "-Z" + i);
+                            zone.setZoneName("Zone-" + i);
+                            zone.setRoom(savedRoom);
+
+                            return zone;
+                        }).toList();
+
+                zoneList.addAll(zones);
+            }
         }
 
-        log.info("Room created with ID: {} and code: {}", saved.getRoomId(), saved.getRoomCode());
-        return roomMapper.toResponse(saved);
+        // Save all zones
+        zoneRepoPort.saveAll(zoneList);
+
+        log.info("Saved {} rooms and {} zones", savedRooms.size(), zoneList.size());
+
+        return savedRooms.stream()
+                .map(roomMapper::toResponse)
+                .toList();
     }
 
     @Override

@@ -21,6 +21,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Tag(name = "Room", description = "Room management APIs")
 @RestController
 @RequestMapping("/api/v1/rooms")
@@ -36,11 +38,11 @@ public class RoomController {
     @Operation(summary = "Create new room", description = "Create a new room under a floor")
     @PostMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<RoomResponse>> create(@Valid @RequestBody RoomCreateRequest request) {
+    public ResponseEntity<ApiResponse<List<RoomResponse>>> create(@Valid @RequestBody RoomCreateRequest request) {
         try {
             log.info("Creating new room for floor ID: {}", request.floorId());
 
-            RoomResponse response = roomUseCase.create(request);
+            List<RoomResponse> response = roomUseCase.create(request);
             return new ResponseEntity<>(
                     ResponseHandler.success("Room created successfully", response),
                     HttpStatus.CREATED

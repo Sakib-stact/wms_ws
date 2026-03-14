@@ -16,6 +16,7 @@ import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.SQLRestriction;
 import org.hibernate.proxy.HibernateProxy;
+import org.mapstruct.Builder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -131,4 +132,12 @@ public class UserEntity extends AuditableJpaEntity {
                 ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass().hashCode()
                 : getClass().hashCode();
     }
+
+    /**
+     * Relative path of the primary profile image.
+     * e.g. "user-profiles/uuid.jpg"
+     * Full URL is built via FileStorageService.buildUrl()
+     */
+    @Column(name = "profile_image", length = 250)
+    private String profileImage;
 }

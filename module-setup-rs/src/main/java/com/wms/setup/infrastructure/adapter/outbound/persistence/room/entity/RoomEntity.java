@@ -38,18 +38,6 @@ public class RoomEntity extends AuditableJpaEntity {
     @Column(name = "room_name", nullable = false, length = 150)
     private String roomName;
 
-    @Column(name = "room_length_in_meter")
-    private Double roomLength;
-
-    @Column(name = "room_width_in_meter")
-    private Double roomWidth;
-
-    @Column(name = "room_height_in_meter")
-    private Double roomHeight;
-
-    @Column(name = "usable_area_in_sqm")
-    private Double usableArea;
-
     @Column(name = "number_of_zones")
     private Integer numberOfZones;
 

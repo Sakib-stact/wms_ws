@@ -5,13 +5,17 @@ import com.wms.setup.application.port.in.FloorUseCase;
 import com.wms.setup.application.port.out.BuildingRepoPort;
 import com.wms.setup.application.port.out.FloorRepoPort;
 import com.wms.setup.application.port.out.RoomRepoPort;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.Zone.ZoneItemRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorCreateRequest;
+import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorItemRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorResponse;
 import com.wms.setup.infrastructure.adapter.inbound.rest.dto.floor.FloorUpdateRequest;
 import com.wms.setup.infrastructure.adapter.inbound.rest.mapper.FloorMapper;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.building.entity.BuildingEntity;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.floor.entity.FloorEntity;
 import com.wms.setup.infrastructure.adapter.outbound.persistence.room.entity.RoomEntity;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.row.entity.RowEntity;
+import com.wms.setup.infrastructure.adapter.outbound.persistence.zone.entity.ZoneEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -19,6 +23,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -33,7 +38,7 @@ public class FloorService implements FloorUseCase {
     private final RoomRepoPort roomRepoPort;
     private final FloorMapper floorMapper;
 
-    @Override
+    /*@Override
     @Transactional
     public FloorResponse create(FloorCreateRequest request) {
         log.info("Creating floor for building ID: {}", request.buildingId());
@@ -65,7 +70,7 @@ public class FloorService implements FloorUseCase {
                     .mapToObj(i -> {
                         RoomEntity room = new RoomEntity();
                         room.setRoomCode(savedFloor.getFloorCode() + "-R" + i);
-                        room.setRoomName("Room " + i);
+                        room.setRoomName("Room-" + i);
                         room.setFloor(savedFloor);
                         return room;
                     })
@@ -81,6 +86,61 @@ public class FloorService implements FloorUseCase {
         FloorEntity saved = floorRepoPort.save(existingFloor);
         log.info("Floor created with ID: {} and code: {}", saved.getFloorId(), saved.getFloorCode());
         return floorMapper.toResponse(saved);
+    }*/
+
+    @Override
+    @Transactional
+    public List<FloorResponse> create(FloorCreateRequest request) {
+
+        log.info("Creating floor for building ID: {}", request.buildingId());
+
+        List<FloorEntity> floorList = new ArrayList<>();
+        List<RoomEntity> roomList = new ArrayList<>();
+
+        //  Prepare Zones
+        for (FloorItemRequest floorReq : request.floors()) {
+            FloorEntity existingFloor = floorRepoPort.findAllByFloorNameAndBuildingId(request.buildingId(),floorReq.floorName());
+
+            if (existingFloor == null) {
+                throw new NotFoundException(
+                        "Floor '" + floorReq.floorName() +
+                                "' Not Found under Building ID: " + request.buildingId());
+            }
+            existingFloor.setNumberOfRooms(floorReq.numberOfRooms());
+            floorList.add(existingFloor);
+        }
+        // Save all floors together
+        List<FloorEntity> saveFloors = floorRepoPort.saveAll(floorList);
+
+        //  Generate rooms for each floor
+        for (int f = 0; f < saveFloors.size(); f++) {
+
+            FloorEntity saveFloor = saveFloors.get(f);
+            FloorItemRequest floorReq = request.floors().get(f);
+
+            if (floorReq.numberOfRooms() != null && floorReq.numberOfRooms() > 0) {
+
+                List<RoomEntity> rooms = IntStream.rangeClosed(1, floorReq.numberOfRooms())
+                        .mapToObj(i -> {
+                            RoomEntity room = new RoomEntity();
+                            room.setRoomCode(saveFloor.getFloorCode() + "-R" + i);
+                            room.setRoomName("Room-" + i);
+                            room.setFloor(saveFloor);
+                            return room;
+                        })
+                        .toList();
+
+                roomList.addAll(rooms);
+            }
+        }
+
+        // Save all rows together
+        roomRepoPort.saveAll(roomList);
+        log.info("Saved {} floor and {} rooms", saveFloors.size(), roomList.size());
+
+        return saveFloors.stream()
+                .map(floorMapper::toResponse)
+                .toList();
     }
 
     @Override
