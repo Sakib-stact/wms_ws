@@ -1,0 +1,20 @@
+package com.wms.warehouse.domain.port.inbound;
+
+import com.wms.warehouse.domain.model.Bay;
+import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.bay.BayCreateRequest;
+import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.bay.BayResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import java.util.List;
+
+public interface BayUseCase {
+    List<BayResponse> create(BayCreateRequest request);
+
+    Bay update(Long rowId, Bay request);
+
+    Bay getById(Long bayId);
+
+    Page<Bay> getAllByRowId(Long rowId, Pageable pageable);
+
+}
