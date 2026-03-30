@@ -4,6 +4,7 @@ import com.wms.commons.dto.ApiResponse;
 import com.wms.commons.utils.ResponseHandler;
 import com.wms.warehouse.domain.port.inbound.BayUseCase;
 import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.bay.BayCreateRequest;
+import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.bay.BayItem;
 import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.bay.BayResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -32,11 +33,9 @@ public class BayController {
     @Operation(summary = "Create new Bay", description = "Create a new Bay under a row")
     @PostMapping
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
-    public ResponseEntity<ApiResponse<List<BayResponse>>> create(@Valid @RequestBody BayCreateRequest request) {
+    public ResponseEntity<ApiResponse<List<BayResponse>>> createBay(@Valid @RequestBody List<@Valid BayItem> bays ) {
         try {
-            log.info("Creating new zone for room ID: {}", request.getRowId());
-
-            List<BayResponse> response = bayUseCase.create(request);
+            List<BayResponse> response = bayUseCase.create(bays);
             return new ResponseEntity<>(
                     ResponseHandler.success("Bay created successfully", response),
                     HttpStatus.CREATED

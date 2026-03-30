@@ -3,28 +3,28 @@ package com.wms.warehouse.domain.model;
 
 public class Level {
 
-    private long levelId;
+    private Long levelId;
     private String levelCode;
-    private long rowId;
+    private Long bayId;
     private String levelName;
     private int isActive;
-
-    public Level(long levelId, String levelCode, long rowId, String levelName, int isActive) {
-        this.levelId = levelId;
-        this.levelCode = levelCode;
-        this.rowId = rowId;
-        this.levelName = levelName;
-        this.isActive = isActive;
-    }
 
     public Level() {
     }
 
-    public long getLevelId() {
+    public Level(long levelId, String levelCode, Long bayId, String levelName, int isActive) {
+        this.levelId = levelId;
+        this.levelCode = levelCode;
+        this.bayId = bayId;
+        this.levelName = levelName;
+        this.isActive = isActive;
+    }
+
+    public Long getLevelId() {
         return levelId;
     }
 
-    public void setLevelId(long levelId) {
+    public void setLevelId(Long levelId) {
         this.levelId = levelId;
     }
 
@@ -36,12 +36,12 @@ public class Level {
         this.levelCode = levelCode;
     }
 
-    public long getRowId() {
-        return rowId;
+    public Long getBayId() {
+        return bayId;
     }
 
-    public void setRowId(long rowId) {
-        this.rowId = rowId;
+    public void setBayId(Long bayId) {
+        this.bayId = bayId;
     }
 
     public String getLevelName() {

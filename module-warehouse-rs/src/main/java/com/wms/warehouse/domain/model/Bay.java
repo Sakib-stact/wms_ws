@@ -16,9 +16,9 @@ public class Bay {
     private double bayHeightInMeter;
     private double byWidthInMeter;
 
-    public Bay(long id, String barCode, long rowId, String bayName, double bayHeightInMeter, double byWidthInMeter) {
+    public Bay(long id, String bayCode, long rowId, String bayName, double bayHeightInMeter, double byWidthInMeter) {
         this.id = id;
-        this.bayCode = barCode;
+        this.bayCode = bayCode;
         this.rowId = rowId;
         this.bayName = bayName;
         this.bayHeightInMeter = bayHeightInMeter;
@@ -36,12 +36,12 @@ public class Bay {
         this.id = id;
     }
 
-    public String getBarCode() {
+    public String getBayCode() {
         return bayCode;
     }
 
-    public void setBarCode(String barCode) {
-        this.bayCode = barCode;
+    public void setBayCode(String bayCode) {
+        this.bayCode = bayCode;
     }
 
     public long getRowId() {

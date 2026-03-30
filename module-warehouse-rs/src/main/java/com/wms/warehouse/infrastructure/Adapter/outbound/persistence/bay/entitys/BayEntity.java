@@ -17,7 +17,6 @@ import org.hibernate.annotations.SQLRestriction;
         }
 )
 @SQLDelete(sql = "UPDATE setup_bay SET is_active = 0 WHERE bay_id = ?")
-@SQLRestriction("is_active = 1")
 @Getter
 @Setter
 @NoArgsConstructor
