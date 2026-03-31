@@ -1,5 +1,7 @@
 package com.wms.warehouse.infrastructure.adapter.inbound.rest.mapper;
 
+import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.bay.BayResponse;
+import com.wms.warehouse.infrastructure.adapter.inbound.rest.dto.level.LevelResponse;
 import com.wms.warehouse.infrastructure.adapter.outbound.persistence.bay.entitys.BayEntity;
 import com.wms.warehouse.infrastructure.adapter.outbound.persistence.bayLevel.entitys.LevelEntity;
 
@@ -14,6 +16,9 @@ public interface LevelMapper {
     @Mapping(target = "levelId", ignore = true)
     @Mapping(target = "bay.id", source = "bayId")
     LevelEntity toEntity(Level level);
+
+    @Mapping(source = "bay.id", target = "bayId")
+    LevelResponse toResponse(LevelEntity entity);
 
     @Mapping(source = "bay.id", target = "bayId")
     Level toDomain(LevelEntity entity);

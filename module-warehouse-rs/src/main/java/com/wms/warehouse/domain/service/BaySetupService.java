@@ -1,5 +1,6 @@
 package com.wms.warehouse.domain.service;
 
+import com.wms.commons.exception.NotFoundException;
 import com.wms.warehouse.domain.model.Bay;
 import com.wms.warehouse.domain.model.Level;
 import com.wms.warehouse.domain.port.inbound.BayUseCase;
@@ -37,9 +38,9 @@ public class BaySetupService implements BayUseCase {
     @Override
     public List<BayResponse> create(List<BayItem> request) {
 
-        List<BayEntity> createdBays = new ArrayList<>();
+        List<BayEntity> existingBays = new ArrayList<>();
         for (BayItem item : request) {
-            List<BayEntity> existingBays = bayRepoPort.findByRowIdOrderByIdAsc(item.getRowId());
+            existingBays = bayRepoPort.findByRowIdOrderByIdAsc(item.getRowId());
 
 //            existingBays.stream()
 //                    .map(BayEntity::getId) // or any getter
@@ -67,7 +68,6 @@ public class BaySetupService implements BayUseCase {
                     needed--;
                 }
                 while (needed > 0) {
-
                     Bay bay = new Bay();
                     bay.setRowId(item.getRowId());
 //                bay.setBayCode("BAY-" + item.getRowId() + "-" + i);   // example code
@@ -82,6 +82,7 @@ public class BaySetupService implements BayUseCase {
                     levelRepoPort.update(savedBay,Integer.parseInt(String.valueOf(item.getLevelQtyPerBay())));
                     c++;
                     needed--;
+                    existingBays.add(bayMapper.toEntity(bay));
                 }
 
 //                for (int i = 1; i <= needed; i++) {
@@ -121,6 +122,7 @@ public class BaySetupService implements BayUseCase {
                     levelRepoPort.deleteByBay(bay.getId());
                     // Then delete bay
                     bayRepoPort.delete(bay);
+//                    existingBays.remove(bay);
                 }
             }else
             {
@@ -128,11 +130,12 @@ public class BaySetupService implements BayUseCase {
                     levelRepoPort.update(bayMapper.toDomain(bay),Integer.parseInt(String.valueOf(item.getLevelQtyPerBay())));
                 }
             }
+
         }
 
 
         // Map to response
-        return createdBays.stream()
+        return existingBays.stream()
                 .map(bayMapper::toResponse)
                 .collect(Collectors.toList());
     }
@@ -143,12 +146,25 @@ public class BaySetupService implements BayUseCase {
     }
 
     @Override
-    public Bay getById(Long bayId) {
-        return null;
+    public BayResponse getById(Long bayId) {
+        BayEntity bay = bayJpaRepo.findById(bayId)
+                .orElseThrow(() -> new NotFoundException("Bay not found with ID: " + bayId));
+        return bayMapper.toResponse(bay);
     }
 
     @Override
-    public Page<Bay> getAllByRowId(Long rowId, Pageable pageable) {
-        return null;
+    public Page<BayResponse> getAllByRowId(Long rowId, Pageable pageable) {
+        return bayJpaRepo.findAllByRowId(rowId, pageable).map(bayMapper::toResponse);
     }
+
+    @Override
+    public Page<BayResponse> getAll(Pageable pageable) {
+        return bayJpaRepo.findAll(pageable).map(bayMapper::toResponse);
+    }
+
+//    @Override
+//    @org.springframework.transaction.annotation.Transactional(readOnly = true)
+//    public Page<ZoneResponse> getAll(Pageable pageable) {
+//        return zoneRepoPort.findAll(pageable).map(zoneMapper::toResponse);
+//    }
 }

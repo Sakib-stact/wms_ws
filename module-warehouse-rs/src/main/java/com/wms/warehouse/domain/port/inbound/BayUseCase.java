@@ -14,8 +14,9 @@ public interface BayUseCase {
 
     Bay update(Long rowId, Bay request);
 
-    Bay getById(Long bayId);
+    BayResponse getById(Long bayId);
 
-    Page<Bay> getAllByRowId(Long rowId, Pageable pageable);
+    Page<BayResponse> getAllByRowId(Long rowId, Pageable pageable);
 
+    Page<BayResponse> getAll(Pageable pageable);
 }
