@@ -162,9 +162,9 @@ public class BaySetupService implements BayUseCase {
         return bayJpaRepo.findAll(pageable).map(bayMapper::toResponse);
     }
 
-//    @Override
-//    @org.springframework.transaction.annotation.Transactional(readOnly = true)
-//    public Page<ZoneResponse> getAll(Pageable pageable) {
-//        return zoneRepoPort.findAll(pageable).map(zoneMapper::toResponse);
-//    }
+    @Override
+    public BayResponse deleteById(Long id) {
+        return null;
+    }
+
 }

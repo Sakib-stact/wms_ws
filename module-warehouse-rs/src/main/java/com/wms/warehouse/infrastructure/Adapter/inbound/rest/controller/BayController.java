@@ -115,4 +115,33 @@ public class BayController {
                 ResponseHandler.success("Bays fetched successfully", response.getContent(),response.getNumber(),response.getSize(),response.getTotalElements(),response.getTotalPages()),HttpStatus.OK);
     }
 
+    @Operation(summary = "Delete bay by ID", description = "Delete a bay by its ID")
+    @GetMapping("/delete/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN','ROLE_USER')")
+    public ResponseEntity<ApiResponse<BayResponse>> hardDeleteById(
+            @Parameter(
+                    description = "Timezone in IANA format",
+                    example = "Asia/Dhaka",
+                    required = true,
+                    schema = @Schema(defaultValue = "Asia/Dhaka")
+            )
+            @RequestHeader(name = "tz", required = true) String timezone,
+            @PathVariable Long id) {
+        try {
+            log.info("Fetching bay with ID: {}", id);
+
+            BayResponse response = bayUseCase.deleteById(id);
+            return ResponseEntity.ok(
+                    ResponseHandler.success("Bay deleted successfully")
+            );
+        } catch (RuntimeException ex) {
+            log.error("Deleting bay failed: {}", ex.getMessage());
+            return new ResponseEntity<>(
+                    ResponseHandler.error("bay not found", 404, ex),
+                    HttpStatus.NOT_FOUND
+            );
+        }
+    }
+
+
 }

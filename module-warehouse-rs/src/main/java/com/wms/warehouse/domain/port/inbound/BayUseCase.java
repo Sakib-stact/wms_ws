@@ -19,4 +19,6 @@ public interface BayUseCase {
     Page<BayResponse> getAllByRowId(Long rowId, Pageable pageable);
 
     Page<BayResponse> getAll(Pageable pageable);
+
+    BayResponse deleteById(Long id);
 }
